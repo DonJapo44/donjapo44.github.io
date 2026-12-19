@@ -19,7 +19,6 @@ scenes-in-motion.html   Cine (índice)        → scenes-in-motion/*.html
 support.js              Motor de render. NO borrar ni mover de la raíz.
 theme.css, theme.js     Modo oscuro compartido (oscuro por defecto). NO borrar ni mover de la raíz.
 images/                 UNA sola carpeta con TODAS las imágenes del sitio.
-LEEME.txt               Notas viejas de estructura (pueden estar desactualizadas).
 ```
 
 ## Reglas comunes a todas las páginas
@@ -71,7 +70,7 @@ Japo escribe el texto y Claude corrige ortografía y gramática sin cambiar su v
 ## Scientific Notes
 
 - Notas en `Notes/` con MathJax 3 (`tex-svg`, desde jsdelivr). Cada nota nueva se enlaza desde `scientific-notes.html`.
-- Landau: las páginas enlazadas son `Notes/Landau Mechanics/chapter-1.html` y `chapter-2.html`; `ch1.html` y `ch2.html` son duplicados viejos sin enlazar.
+- Landau: las páginas son `Notes/Landau Mechanics/chapter-1.html` y `chapter-2.html`.
 - Las gráficas SVG inline de `probability-distributions.html` se generan con `Notes/scripts/probability_distributions_plots.py` (marcadores `<!-- plot:NAME -->`). Regenera con el script en vez de editar el SVG a mano.
 
 ## Research
