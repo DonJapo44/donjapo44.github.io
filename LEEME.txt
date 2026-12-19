@@ -22,6 +22,9 @@ raíz del repo:
     undergraduate-thesis.html  Tesis de licenciatura
 
   Notes/
+    probability-distributions.html  Cheat sheet de distribuciones de probabilidad
+    scripts/probability_distributions_plots.py
+                           Genera las gráficas de esa página (Python)
     Landau Mechanics/
       ch1.html ............... Cap. 1 · The Equations of Motion
       ch2.html ............... Cap. 2 · Conservation Laws
