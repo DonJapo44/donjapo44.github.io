@@ -176,6 +176,32 @@ def p_lognormal(ax):
     ax.set_xticks([0, 1, 2, 3, 4])
 
 
+def p_f_dist(ax):
+    x = np.linspace(0.005, 4, 240)
+    continuous(ax, x, [stats.f.pdf(x, m, n) for m, n in ((2, 10), (5, 10), (20, 20))], 1.1)
+    ax.set_xticks([0, 1, 2, 3, 4])
+
+
+def p_weibull(ax):
+    x = np.linspace(0.005, 3, 240)
+    continuous(ax, x, [stats.weibull_min.pdf(x, k) for k in (0.5, 1, 2)], 2.0)
+    ax.set_xticks([0, 1, 2, 3])
+
+
+def p_pareto(ax):
+    # x_m = 1: the density jumps from 0 to alpha at x = 1
+    x = np.concatenate([[0, 1], np.linspace(1, 5, 240)])
+    pdfs = [np.concatenate([[0, 0], stats.pareto.pdf(x[2:], a)]) for a in (1, 2, 3)]
+    continuous(ax, x, pdfs, 3.2)
+    ax.set_xticks([0, 1, 2, 3, 4, 5])
+
+
+def p_cauchy(ax):
+    x = np.linspace(-6, 6, 240)
+    continuous(ax, x, [stats.cauchy.pdf(x, scale=g) for g in (0.5, 1, 2)], 0.7)
+    ax.set_xticks([-6, -3, 0, 3, 6])
+
+
 def p_normal_hero(ax):
     """Header figure: standard normal with the 1σ and 2σ bands shaded."""
     x = np.linspace(-3.6, 3.6, 240)
@@ -210,6 +236,10 @@ PLOTS = {
     "chi2": p_chi2,
     "student-t": p_student_t,
     "lognormal": p_lognormal,
+    "f-dist": p_f_dist,
+    "weibull": p_weibull,
+    "pareto": p_pareto,
+    "cauchy": p_cauchy,
 }
 
 
