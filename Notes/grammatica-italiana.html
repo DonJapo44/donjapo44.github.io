@@ -1,0 +1,821 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="../support.js"></script>
+<link rel="stylesheet" href="../theme.css">
+<script src="../theme.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,300;1,6..72,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;0,8..60,600;1,8..60,400;1,8..60,600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  body { margin: 0; background: oklch(0.965 0.008 235); }
+  * { box-sizing: border-box; }
+  .vt-wrap { overflow-x:auto; }
+  ul + .vt-wrap { margin-top:12px; }
+  .vt { border-collapse:collapse; width:100%; line-height:1.45; }
+  .vt th, .vt td { text-align:left; padding:6px 14px 6px 0; border-top:1px solid oklch(0.92 0.01 235); white-space:nowrap; vertical-align:baseline; }
+  .vt thead th { border-top:0; font-weight:600; }
+  .vt tbody th { font-weight:600; }
+  .vt.wrap td { white-space:normal; min-width:150px; }
+  .vt td strong { font-weight:600; }
+  .ir { color:oklch(0.46 0.15 248); }
+  .vh { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
+  html.dark .vt th, html.dark .vt td { border-color:oklch(0.342 0.026 203); }
+  html.dark .ir { color:oklch(0.795 0.117 226); }
+  @media (max-width:600px) { .frow { grid-template-columns:1fr !important; gap:2px !important; }
+    .pad { padding-left:20px !important; padding-right:20px !important; }
+    .vt th:first-child { position:sticky; left:0; background:oklch(0.985 0.004 235); }
+    .card .vt th:first-child { background:#fff; }
+    html.dark .vt th:first-child { background:oklch(0.176 0.024 204); }
+    html.dark .card .vt th:first-child { background:oklch(0.216 0.026 203); }
+  }
+</style>
+</helmet>
+
+<div style="max-width:860px; margin:0 auto; background:oklch(0.985 0.004 235); box-shadow:0 1px 3px rgba(0,0,0,.07), 0 12px 40px rgba(20,40,80,.06); color:oklch(0.22 0.014 250); min-height:100vh;">
+
+  <div style="display:flex; align-items:center; justify-content:space-between; padding:18px 56px; border-bottom:1px solid oklch(0.9 0.012 235); background:#fff; position:sticky; top:0; z-index:5;">
+    <a href="../index.html" style="display:flex; align-items:center; gap:12px; text-decoration:none; color:inherit;">
+      <div style="width:27px; height:27px; border:1.5px solid oklch(0.46 0.15 248); display:flex; align-items:center; justify-content:center; font-family:'IBM Plex Mono',monospace; font-size:11px; font-weight:600; color:oklch(0.46 0.15 248);">J</div>
+      <div style="font-family:'IBM Plex Mono',monospace; font-size:12px; letter-spacing:0.06em; color:oklch(0.3 0.014 250);">Javier Gómez Morales</div>
+    </a>
+    <div style="display:flex; gap:24px; font-family:'IBM Plex Mono',monospace; font-size:12px; letter-spacing:0.04em; color:oklch(0.45 0.014 250);">
+      <a href="../index.html" style="color:inherit; text-decoration:none;">home</a>
+      <a href="../research.html" style="color:inherit; text-decoration:none;">research</a>
+      <a href="../scientific-notes.html" style="color:oklch(0.46 0.15 248); text-decoration:none;">notes</a>
+      <a href="../scenes-in-motion.html" style="color:inherit; text-decoration:none;">cinema</a>
+      <button type="button" id="theme-toggle" aria-label="Switch to light mode" title="Light / dark mode" style="display:inline-flex; align-items:center; justify-content:center; align-self:center; width:28px; height:22px; padding:0; margin-top:-2px; color:inherit; background:transparent; border:1px solid oklch(0.85 0.012 235); cursor:pointer;"><svg class="tt-off" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 0v3"></path><path d="M10 3h4v5.5h-4z"></path><path d="M10 5h4M10 7h4"></path><path d="M10.2 8.5v1.2a5.6 5.6 0 1 0 3.6 0V8.5"></path></svg><svg class="tt-on" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 0v3"></path><path d="M10 3h4v5.5h-4z"></path><path d="M10 5h4M10 7h4"></path><path d="M10.2 8.5v1.2a5.6 5.6 0 1 0 3.6 0V8.5" fill="currentColor" fill-opacity="0.35"></path><path d="M12 21.8v1.6M6 19.4l-1.2 1.1M18 19.4l1.2 1.1M3.8 15h1.4M18.8 15h1.4"></path></svg></button>
+    </div>
+  </div>
+
+  <div lang="it">
+  <div class="pad" style="padding:48px 56px 36px; background:linear-gradient(180deg, oklch(0.99 0.003 250), #fff); border-bottom:1px solid oklch(0.9 0.012 235);">
+    <a href="../scientific-notes.html" lang="en" style="font-family:'IBM Plex Mono',monospace; font-size:12px; letter-spacing:0.04em; color:oklch(0.5 0.1 198); text-decoration:none;">← Scientific Notes</a>
+    <div style="font-family:'IBM Plex Mono',monospace; font-size:11px; letter-spacing:0.16em; text-transform:uppercase; color:oklch(0.5 0.1 198); margin:24px 0 14px;">Imparando l’italiano · Winter 2026</div>
+    <h1 style="font-family:'Source Serif 4',serif; font-weight:600; font-size:42px; line-height:1.08; letter-spacing:-0.015em; margin:0 0 16px;">Grammatica italiana</h1>
+    <p style="font-family:'Source Serif 4',serif; font-size:17px; line-height:1.6; max-width:600px; margin:0 0 14px; color:oklch(0.4 0.014 250);">I tempi verbali in una pagina: quando si usano, come si formano, i verbi più comuni e irregolari, e qualche esempio. Le forme irregolari sono in <span class="ir">blu</span>.</p>
+    <div style="display:flex; gap:6px 18px; flex-wrap:wrap; font-family:'IBM Plex Mono',monospace; font-size:12px; color:oklch(0.5 0.014 250);">
+      <a href="#indicativo" style="color:oklch(0.46 0.15 248); text-decoration:none;">indicativo ↓</a>
+      <a href="#condizionale" style="color:oklch(0.46 0.15 248); text-decoration:none;">condizionale ↓</a>
+      <a href="#congiuntivo" style="color:oklch(0.46 0.15 248); text-decoration:none;">congiuntivo ↓</a>
+      <a href="#imperativo" style="color:oklch(0.46 0.15 248); text-decoration:none;">imperativo ↓</a>
+      <a href="#indefiniti" style="color:oklch(0.46 0.15 248); text-decoration:none;">gerundio e altri ↓</a>
+      <a href="#periodo-ipotetico" style="color:oklch(0.46 0.15 248); text-decoration:none;">periodo ipotetico ↓</a>
+    </div>
+  </div>
+
+  <div class="pad" style="padding:36px 56px 0;">
+    <div style="border:1px solid oklch(0.86 0.03 245); border-left:3px solid oklch(0.46 0.15 248); background:oklch(0.975 0.018 245); padding:20px 24px; margin:0 0 18px;">
+      <div style="font-family:'Source Serif 4',serif; font-weight:600; font-size:18px; margin-bottom:8px; color:oklch(0.28 0.02 250);">Quale tempo uso?</div>
+      <p style="font-family:'Source Serif 4',serif; font-size:15.5px; line-height:1.6; margin:0 0 12px; color:oklch(0.4 0.014 250);">Parti da quello che vuoi dire:</p>
+      <div class="frow" style="display:grid; grid-template-columns:210px 1fr; gap:16px; align-items:baseline; padding:10px 0; border-top:1px solid oklch(0.9 0.012 235);"><span style="font-family:'IBM Plex Mono',monospace; font-size:12.5px; color:oklch(0.46 0.15 248);">adesso, di solito</span><span style="font-family:'Source Serif 4',serif; font-size:15.5px; line-height:1.55; color:oklch(0.4 0.014 250);"><a href="#presente" style="color:oklch(0.46 0.15 248);">Presente</a></span></div>
+      <div class="frow" style="display:grid; grid-template-columns:210px 1fr; gap:16px; align-items:baseline; padding:10px 0; border-top:1px solid oklch(0.9 0.012 235);"><span style="font-family:'IBM Plex Mono',monospace; font-size:12.5px; color:oklch(0.46 0.15 248);">fatto concluso</span><span style="font-family:'Source Serif 4',serif; font-size:15.5px; line-height:1.55; color:oklch(0.4 0.014 250);"><a href="#passato-prossimo" style="color:oklch(0.46 0.15 248);">Passato prossimo</a>; <a href="#passato-remoto" style="color:oklch(0.46 0.15 248);">passato remoto</a> se è lontano o letterario</span></div>
+      <div class="frow" style="display:grid; grid-template-columns:210px 1fr; gap:16px; align-items:baseline; padding:10px 0; border-top:1px solid oklch(0.9 0.012 235);"><span style="font-family:'IBM Plex Mono',monospace; font-size:12.5px; color:oklch(0.46 0.15 248);">descrizione o abitudine nel passato</span><span style="font-family:'Source Serif 4',serif; font-size:15.5px; line-height:1.55; color:oklch(0.4 0.014 250);"><a href="#imperfetto" style="color:oklch(0.46 0.15 248);">Imperfetto</a></span></div>
+      <div class="frow" style="display:grid; grid-template-columns:210px 1fr; gap:16px; align-items:baseline; padding:10px 0; border-top:1px solid oklch(0.9 0.012 235);"><span style="font-family:'IBM Plex Mono',monospace; font-size:12.5px; color:oklch(0.46 0.15 248);">prima di un altro passato</span><span style="font-family:'Source Serif 4',serif; font-size:15.5px; line-height:1.55; color:oklch(0.4 0.014 250);"><a href="#trapassato-prossimo" style="color:oklch(0.46 0.15 248);">Trapassato prossimo</a></span></div>
+      <div class="frow" style="display:grid; grid-template-columns:210px 1fr; gap:16px; align-items:baseline; padding:10px 0; border-top:1px solid oklch(0.9 0.012 235);"><span style="font-family:'IBM Plex Mono',monospace; font-size:12.5px; color:oklch(0.46 0.15 248);">domani, forse</span><span style="font-family:'Source Serif 4',serif; font-size:15.5px; line-height:1.55; color:oklch(0.4 0.014 250);"><a href="#futuro-semplice" style="color:oklch(0.46 0.15 248);">Futuro semplice</a></span></div>
+      <div class="frow" style="display:grid; grid-template-columns:210px 1fr; gap:16px; align-items:baseline; padding:10px 0; border-top:1px solid oklch(0.9 0.012 235);"><span style="font-family:'IBM Plex Mono',monospace; font-size:12.5px; color:oklch(0.46 0.15 248);">prima di un altro futuro</span><span style="font-family:'Source Serif 4',serif; font-size:15.5px; line-height:1.55; color:oklch(0.4 0.014 250);"><a href="#futuro-anteriore" style="color:oklch(0.46 0.15 248);">Futuro anteriore</a></span></div>
+      <div class="frow" style="display:grid; grid-template-columns:210px 1fr; gap:16px; align-items:baseline; padding:10px 0; border-top:1px solid oklch(0.9 0.012 235);"><span style="font-family:'IBM Plex Mono',monospace; font-size:12.5px; color:oklch(0.46 0.15 248);">cortesia, desiderio</span><span style="font-family:'Source Serif 4',serif; font-size:15.5px; line-height:1.55; color:oklch(0.4 0.014 250);"><a href="#condizionale-presente" style="color:oklch(0.46 0.15 248);">Condizionale presente</a>; <a href="#condizionale-passato" style="color:oklch(0.46 0.15 248);">passato</a> se non si è realizzato</span></div>
+      <div class="frow" style="display:grid; grid-template-columns:210px 1fr; gap:16px; align-items:baseline; padding:10px 0; border-top:1px solid oklch(0.9 0.012 235);"><span style="font-family:'IBM Plex Mono',monospace; font-size:12.5px; color:oklch(0.46 0.15 248);">opinione, dubbio, speranza</span><span style="font-family:'Source Serif 4',serif; font-size:15.5px; line-height:1.55; color:oklch(0.4 0.014 250);"><a href="#congiuntivo" style="color:oklch(0.46 0.15 248);">Congiuntivo</a></span></div>
+      <div class="frow" style="display:grid; grid-template-columns:210px 1fr; gap:16px; align-items:baseline; padding:10px 0; border-top:1px solid oklch(0.9 0.012 235);"><span style="font-family:'IBM Plex Mono',monospace; font-size:12.5px; color:oklch(0.46 0.15 248);">ordine, consiglio</span><span style="font-family:'Source Serif 4',serif; font-size:15.5px; line-height:1.55; color:oklch(0.4 0.014 250);"><a href="#imperativo" style="color:oklch(0.46 0.15 248);">Imperativo</a></span></div>
+      <div class="frow" style="display:grid; grid-template-columns:210px 1fr; gap:16px; align-items:baseline; padding:10px 0; border-top:1px solid oklch(0.9 0.012 235);"><span style="font-family:'IBM Plex Mono',monospace; font-size:12.5px; color:oklch(0.46 0.15 248);">se…</span><span style="font-family:'Source Serif 4',serif; font-size:15.5px; line-height:1.55; color:oklch(0.4 0.014 250);"><a href="#periodo-ipotetico" style="color:oklch(0.46 0.15 248);">Periodo ipotetico</a></span></div>
+    </div>
+  </div>
+
+  <div class="pad" style="padding:4px 56px 52px;">
+
+    <h2 id="coniugazioni" style="font-family:'Source Serif 4',serif; font-weight:600; font-size:23px; margin:44px 0 16px; color:oklch(0.26 0.014 250); padding-bottom:8px; border-bottom:1px solid oklch(0.9 0.012 235); scroll-margin-top:90px;">1 · Le basi</h2>
+    <p style="font-family:'Source Serif 4',serif; font-size:17px; line-height:1.75; margin:0 0 14px; color:oklch(0.34 0.014 250);">I verbi italiani si dividono in tre coniugazioni secondo l’infinito: <strong>-are</strong> (<em>parlare</em>), <strong>-ere</strong> (<em>credere</em>), <strong>-ire</strong> (<em>dormire</em>). Molti verbi in -ire, come <em>finire</em>, <em>capire</em> e <em>preferire</em>, inseriscono <strong>-isc-</strong> in alcune persone.</p>
+    <div style="border:1px solid oklch(0.86 0.03 245); border-left:3px solid oklch(0.46 0.15 248); background:oklch(0.975 0.018 245); padding:20px 24px; margin:0 0 18px;">
+      <div style="font-family:'Source Serif 4',serif; font-weight:600; font-size:18px; margin-bottom:8px; color:oklch(0.28 0.02 250);">Essere o avere?</div>
+      <p style="font-family:'Source Serif 4',serif; font-size:15.5px; line-height:1.6; margin:0 0 12px; color:oklch(0.4 0.014 250);">I tempi composti si formano con un ausiliare e il participio passato.</p>
+      <div class="frow" style="display:grid; grid-template-columns:210px 1fr; gap:16px; align-items:baseline; padding:10px 0; border-top:1px solid oklch(0.9 0.012 235);"><span style="font-family:'IBM Plex Mono',monospace; font-size:12.5px; color:oklch(0.46 0.15 248);">avere</span><span style="font-family:'Source Serif 4',serif; font-size:15.5px; line-height:1.55; color:oklch(0.4 0.014 250);">Verbi con un complemento oggetto (<em>ho mangiato una mela</em>) e molti verbi senza oggetto: <em>ho dormito, ho lavorato, ho viaggiato, ho camminato</em>.</span></div>
+      <div class="frow" style="display:grid; grid-template-columns:210px 1fr; gap:16px; align-items:baseline; padding:10px 0; border-top:1px solid oklch(0.9 0.012 235);"><span style="font-family:'IBM Plex Mono',monospace; font-size:12.5px; color:oklch(0.46 0.15 248);">essere</span><span style="font-family:'Source Serif 4',serif; font-size:15.5px; line-height:1.55; color:oklch(0.4 0.014 250);">Molti verbi di movimento verso una meta, di stato e di cambiamento: <em>andare, venire, partire, restare, nascere, diventare</em>. Inoltre <em>piacere</em> e tutti i riflessivi.</span></div>
+      <div class="frow" style="display:grid; grid-template-columns:210px 1fr; gap:16px; align-items:baseline; padding:10px 0; border-top:1px solid oklch(0.9 0.012 235);"><span style="font-family:'IBM Plex Mono',monospace; font-size:12.5px; color:oklch(0.46 0.15 248);">accordo</span><span style="font-family:'Source Serif 4',serif; font-size:15.5px; line-height:1.55; color:oklch(0.4 0.014 250);">Con <strong>essere</strong> il participio concorda con il soggetto: <em>Maria è partita, i ragazzi sono partiti</em>. Con <strong>avere</strong> resta invariato, ma concorda con i pronomi <em>lo, la, li, le</em>: <em>le ho viste</em>.</span></div>
+    </div>
+
+    <h2 id="indicativo" style="font-family:'Source Serif 4',serif; font-weight:600; font-size:23px; margin:44px 0 16px; color:oklch(0.26 0.014 250); padding-bottom:8px; border-bottom:1px solid oklch(0.9 0.012 235); scroll-margin-top:90px;">2 · Indicativo</h2>
+    <p style="font-family:'Source Serif 4',serif; font-size:17px; line-height:1.75; margin:0 0 14px; color:oklch(0.34 0.014 250);">È il modo della realtà e della certezza.</p>
+    <div id="presente" class="card" style="border:1px solid oklch(0.88 0.012 235); background:#fff; padding:20px 22px; margin:0 0 18px; scroll-margin-top:90px;">
+      <div style="display:flex; align-items:baseline; justify-content:space-between; gap:4px 16px; flex-wrap:wrap;">
+        <h3 style="font-family:'Source Serif 4',serif; font-weight:600; font-size:20px; margin:0; color:oklch(0.26 0.014 250);">Presente</h3>
+        <div style="font-family:'IBM Plex Mono',monospace; font-size:12.5px; color:oklch(0.46 0.15 248);">parl-o · cred-o · dorm-o</div>
+      </div>
+      <div style="font-family:'IBM Plex Mono',monospace; font-size:12px; color:oklch(0.5 0.1 198); margin:16px 0 6px;">quando si usa</div>
+      <ul style="font-family:'Source Serif 4',serif; font-size:16px; line-height:1.6; margin:0; padding-left:20px; color:oklch(0.34 0.014 250);">
+        <li>Azioni che accadono adesso.</li>
+        <li>Abitudini e fatti sempre veri.</li>
+        <li>Futuro vicino o già programmato.</li>
+        <li>Azioni iniziate nel passato che continuano ancora, con <strong>da</strong>.</li>
+      </ul>
+      <div style="font-family:'IBM Plex Mono',monospace; font-size:12px; color:oklch(0.5 0.1 198); margin:16px 0 6px;">verbi regolari</div>
+      <div class="vt-wrap" tabindex="0" role="region" aria-label="Presente, verbi regolari">
+        <table class="vt" style="font-family:'Source Serif 4',serif; font-size:15.5px; color:oklch(0.34 0.014 250);">
+          <thead><tr><th scope="col"><span class="vh">persona</span></th><th scope="col">parlare</th><th scope="col">credere</th><th scope="col">dormire</th><th scope="col">finire (-isc-)</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">io</th><td>parlo</td><td>credo</td><td>dormo</td><td>finisco</td></tr>
+            <tr><th scope="row">tu</th><td>parli</td><td>credi</td><td>dormi</td><td>finisci</td></tr>
+            <tr><th scope="row">lui / lei</th><td>parla</td><td>crede</td><td>dorme</td><td>finisce</td></tr>
+            <tr><th scope="row">noi</th><td>parliamo</td><td>crediamo</td><td>dormiamo</td><td>finiamo</td></tr>
+            <tr><th scope="row">voi</th><td>parlate</td><td>credete</td><td>dormite</td><td>finite</td></tr>
+            <tr><th scope="row">loro</th><td>parlano</td><td>credono</td><td>dormono</td><td>finiscono</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div style="font-family:'IBM Plex Mono',monospace; font-size:12px; color:oklch(0.5 0.1 198); margin:16px 0 6px;">verbi irregolari molto usati</div>
+      <div class="vt-wrap" tabindex="0" role="region" aria-label="Presente, verbi irregolari">
+        <table class="vt" style="font-family:'Source Serif 4',serif; font-size:15.5px; color:oklch(0.34 0.014 250);">
+          <thead><tr><th scope="col"><span class="vh">persona</span></th><th scope="col">essere</th><th scope="col">avere</th><th scope="col">andare</th><th scope="col">fare</th><th scope="col">stare</th><th scope="col">dare</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">io</th><td><span class="ir">sono</span></td><td><span class="ir">ho</span></td><td><span class="ir">vado</span></td><td><span class="ir">faccio</span></td><td><span class="ir">sto</span></td><td><span class="ir">do</span></td></tr>
+            <tr><th scope="row">tu</th><td><span class="ir">sei</span></td><td><span class="ir">hai</span></td><td><span class="ir">vai</span></td><td><span class="ir">fai</span></td><td><span class="ir">stai</span></td><td><span class="ir">dai</span></td></tr>
+            <tr><th scope="row">lui / lei</th><td><span class="ir">è</span></td><td><span class="ir">ha</span></td><td><span class="ir">va</span></td><td><span class="ir">fa</span></td><td><span class="ir">sta</span></td><td><span class="ir">dà</span></td></tr>
+            <tr><th scope="row">noi</th><td><span class="ir">siamo</span></td><td><span class="ir">abbiamo</span></td><td>andiamo</td><td><span class="ir">facciamo</span></td><td>stiamo</td><td>diamo</td></tr>
+            <tr><th scope="row">voi</th><td><span class="ir">siete</span></td><td>avete</td><td>andate</td><td>fate</td><td>state</td><td>date</td></tr>
+            <tr><th scope="row">loro</th><td><span class="ir">sono</span></td><td><span class="ir">hanno</span></td><td><span class="ir">vanno</span></td><td><span class="ir">fanno</span></td><td><span class="ir">stanno</span></td><td><span class="ir">danno</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div style="font-family:'IBM Plex Mono',monospace; font-size:12px; color:oklch(0.5 0.1 198); margin:16px 0 6px;">altri verbi irregolari</div>
+      <div class="vt-wrap" tabindex="0" role="region" aria-label="Presente, altri verbi irregolari">
+        <table class="vt" style="font-family:'Source Serif 4',serif; font-size:15.5px; color:oklch(0.34 0.014 250);">
+          <thead><tr><th scope="col"><span class="vh">persona</span></th><th scope="col">venire</th><th scope="col">dire</th><th scope="col">uscire</th><th scope="col">sapere</th><th scope="col">bere</th><th scope="col">rimanere</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">io</th><td><span class="ir">vengo</span></td><td><span class="ir">dico</span></td><td><span class="ir">esco</span></td><td><span class="ir">so</span></td><td><span class="ir">bevo</span></td><td><span class="ir">rimango</span></td></tr>
+            <tr><th scope="row">tu</th><td><span class="ir">vieni</span></td><td><span class="ir">dici</span></td><td><span class="ir">esci</span></td><td><span class="ir">sai</span></td><td><span class="ir">bevi</span></td><td>rimani</td></tr>
+            <tr><th scope="row">lui / lei</th><td><span class="ir">viene</span></td><td><span class="ir">dice</span></td><td><span class="ir">esce</span></td><td><span class="ir">sa</span></td><td><span class="ir">beve</span></td><td>rimane</td></tr>
+            <tr><th scope="row">noi</th><td>veniamo</td><td><span class="ir">diciamo</span></td><td>usciamo</td><td><span class="ir">sappiamo</span></td><td><span class="ir">beviamo</span></td><td>rimaniamo</td></tr>
+            <tr><th scope="row">voi</th><td>venite</td><td>dite</td><td>uscite</td><td>sapete</td><td><span class="ir">bevete</span></td><td>rimanete</td></tr>
+            <tr><th scope="row">loro</th><td><span class="ir">vengono</span></td><td><span class="ir">dicono</span></td><td><span class="ir">escono</span></td><td><span class="ir">sanno</span></td><td><span class="ir">bevono</span></td><td><span class="ir">rimangono</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div style="font-family:'IBM Plex Mono',monospace; font-size:12px; color:oklch(0.5 0.1 198); margin:16px 0 6px;">verbi modali (+ infinito)</div>
+      <div class="vt-wrap" tabindex="0" role="region" aria-label="Presente, verbi modali">
+        <table class="vt" style="font-family:'Source Serif 4',serif; font-size:15.5px; color:oklch(0.34 0.014 250);">
+          <thead><tr><th scope="col"><span class="vh">persona</span></th><th scope="col">potere</th><th scope="col">volere</th><th scope="col">dovere</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">io</th><td><span class="ir">posso</span></td><td><span class="ir">voglio</span></td><td><span class="ir">devo</span></td></tr>
+            <tr><th scope="row">tu</th><td><span class="ir">puoi</span></td><td><span class="ir">vuoi</span></td><td><span class="ir">devi</span></td></tr>
+            <tr><th scope="row">lui / lei</th><td><span class="ir">può</span></td><td><span class="ir">vuole</span></td><td><span class="ir">deve</span></td></tr>
+            <tr><th scope="row">noi</th><td><span class="ir">possiamo</span></td><td><span class="ir">vogliamo</span></td><td><span class="ir">dobbiamo</span></td></tr>
+            <tr><th scope="row">voi</th><td>potete</td><td>volete</td><td>dovete</td></tr>
+            <tr><th scope="row">loro</th><td><span class="ir">possono</span></td><td><span class="ir">vogliono</span></td><td><span class="ir">devono</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div style="font-family:'IBM Plex Mono',monospace; font-size:12px; color:oklch(0.5 0.1 198); margin:16px 0 6px;">esempi</div>
+      <ul style="font-family:'Source Serif 4',serif; font-style:italic; font-size:16px; line-height:1.6; margin:0; padding-left:20px; color:oklch(0.34 0.014 250);">
+        <li>Adesso <strong>leggo</strong> un libro di Calvino.</li>
+        <li>Ogni mattina <strong>bevo</strong> un caffè e poi <strong>esco</strong>.</li>
+        <li>Domani <strong>andiamo</strong> al cinema.</li>
+        <li><strong>Studio</strong> l’italiano da due anni.</li>
+      </ul>
+    </div>
+    <div id="passato-prossimo" class="card" style="border:1px solid oklch(0.88 0.012 235); background:#fff; padding:20px 22px; margin:0 0 18px; scroll-margin-top:90px;">
+      <div style="display:flex; align-items:baseline; justify-content:space-between; gap:4px 16px; flex-wrap:wrap;">
+        <h3 style="font-family:'Source Serif 4',serif; font-weight:600; font-size:20px; margin:0; color:oklch(0.26 0.014 250);">Passato prossimo</h3>
+        <div style="font-family:'IBM Plex Mono',monospace; font-size:12.5px; color:oklch(0.46 0.15 248);">presente di avere / essere + participio</div>
+      </div>
+      <div style="font-family:'IBM Plex Mono',monospace; font-size:12px; color:oklch(0.5 0.1 198); margin:16px 0 6px;">quando si usa</div>
+      <ul style="font-family:'Source Serif 4',serif; font-size:16px; line-height:1.6; margin:0; padding-left:20px; color:oklch(0.34 0.014 250);">
+        <li>Azioni concluse, viste come un fatto compiuto.</li>
+        <li>Azioni passate che hanno ancora un legame con il presente.</li>
+        <li>Esperienze di vita, spesso con <em>già, mai, non ancora</em>.</li>
+      </ul>
+      <div class="vt-wrap" tabindex="0" role="region" aria-label="Passato prossimo">
+        <table class="vt" style="font-family:'Source Serif 4',serif; font-size:15.5px; color:oklch(0.34 0.014 250);">
+          <thead><tr><th scope="col"><span class="vh">persona</span></th><th scope="col">parlare (avere)</th><th scope="col">andare (essere)</th><th scope="col">alzarsi (riflessivo)</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">io</th><td>ho parlato</td><td>sono andato/a</td><td>mi sono alzato/a</td></tr>
+            <tr><th scope="row">tu</th><td>hai parlato</td><td>sei andato/a</td><td>ti sei alzato/a</td></tr>
+            <tr><th scope="row">lui / lei</th><td>ha parlato</td><td>è andato/a</td><td>si è alzato/a</td></tr>
+            <tr><th scope="row">noi</th><td>abbiamo parlato</td><td>siamo andati/e</td><td>ci siamo alzati/e</td></tr>
+            <tr><th scope="row">voi</th><td>avete parlato</td><td>siete andati/e</td><td>vi siete alzati/e</td></tr>
+            <tr><th scope="row">loro</th><td>hanno parlato</td><td>sono andati/e</td><td>si sono alzati/e</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div style="font-family:'IBM Plex Mono',monospace; font-size:12px; color:oklch(0.5 0.1 198); margin:16px 0 6px;">participi passati irregolari · (e) = ausiliare essere</div>
+      <div class="vt-wrap" tabindex="0" role="region" aria-label="Participi passati irregolari">
+        <table class="vt" style="font-family:'Source Serif 4',serif; font-size:15.5px; color:oklch(0.34 0.014 250);">
+          <thead><tr><th scope="col">infinito</th><th scope="col">participio</th><th scope="col">infinito</th><th scope="col">participio</th><th scope="col">infinito</th><th scope="col">participio</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">aprire</th><td><span class="ir">aperto</span></td><td><strong>leggere</strong></td><td><span class="ir">letto</span></td><td><strong>rompere</strong></td><td><span class="ir">rotto</span></td></tr>
+            <tr><th scope="row">bere</th><td><span class="ir">bevuto</span></td><td><strong>mettere</strong></td><td><span class="ir">messo</span></td><td><strong>scegliere</strong></td><td><span class="ir">scelto</span></td></tr>
+            <tr><th scope="row">chiedere</th><td><span class="ir">chiesto</span></td><td><strong>morire</strong> (e)</td><td><span class="ir">morto</span></td><td><strong>scendere</strong> (e)</td><td><span class="ir">sceso</span></td></tr>
+            <tr><th scope="row">chiudere</th><td><span class="ir">chiuso</span></td><td><strong>nascere</strong> (e)</td><td><span class="ir">nato</span></td><td><strong>scrivere</strong></td><td><span class="ir">scritto</span></td></tr>
+            <tr><th scope="row">correre</th><td><span class="ir">corso</span></td><td><strong>offrire</strong></td><td><span class="ir">offerto</span></td><td><strong>tradurre</strong></td><td><span class="ir">tradotto</span></td></tr>
+            <tr><th scope="row">decidere</th><td><span class="ir">deciso</span></td><td><strong>perdere</strong></td><td><span class="ir">perso</span></td><td><strong>vedere</strong></td><td><span class="ir">visto</span></td></tr>
+            <tr><th scope="row">dire</th><td><span class="ir">detto</span></td><td><strong>prendere</strong></td><td><span class="ir">preso</span></td><td><strong>venire</strong> (e)</td><td><span class="ir">venuto</span></td></tr>
+            <tr><th scope="row">essere (e)</th><td><span class="ir">stato</span></td><td><strong>rimanere</strong> (e)</td><td><span class="ir">rimasto</span></td><td><strong>vincere</strong></td><td><span class="ir">vinto</span></td></tr>
+            <tr><th scope="row">fare</th><td><span class="ir">fatto</span></td><td><strong>rispondere</strong></td><td><span class="ir">risposto</span></td><td><strong>vivere</strong></td><td><span class="ir">vissuto</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p style="font-family:'Source Serif 4',serif; font-size:15px; line-height:1.6; margin:12px 0 0; color:oklch(0.4 0.014 250);"><em>Correre, scendere</em> e <em>vivere</em> ammettono entrambi gli ausiliari, secondo il significato: <em>ho corso un’ora</em>, ma <em>sono corso a casa</em>.</p>
+      <div style="font-family:'IBM Plex Mono',monospace; font-size:12px; color:oklch(0.5 0.1 198); margin:16px 0 6px;">esempi</div>
+      <ul style="font-family:'Source Serif 4',serif; font-style:italic; font-size:16px; line-height:1.6; margin:0; padding-left:20px; color:oklch(0.34 0.014 250);">
+        <li>Ieri <strong>ho visto</strong> un film bellissimo.</li>
+        <li>Giulia <strong>è nata</strong> a Torino nel 1998.</li>
+        <li>Non <strong>siamo</strong> mai <strong>stati</strong> in Sicilia.</li>
+        <li>Stamattina <strong>mi sono alzato</strong> tardi.</li>
+      </ul>
+    </div>
+    <div id="imperfetto" class="card" style="border:1px solid oklch(0.88 0.012 235); background:#fff; padding:20px 22px; margin:0 0 18px; scroll-margin-top:90px;">
+      <div style="display:flex; align-items:baseline; justify-content:space-between; gap:4px 16px; flex-wrap:wrap;">
+        <h3 style="font-family:'Source Serif 4',serif; font-weight:600; font-size:20px; margin:0; color:oklch(0.26 0.014 250);">Imperfetto</h3>
+        <div style="font-family:'IBM Plex Mono',monospace; font-size:12.5px; color:oklch(0.46 0.15 248);">parla-vo · crede-vo · dormi-vo</div>
+      </div>
+      <div style="font-family:'IBM Plex Mono',monospace; font-size:12px; color:oklch(0.5 0.1 198); margin:16px 0 6px;">quando si usa</div>
+      <ul style="font-family:'Source Serif 4',serif; font-size:16px; line-height:1.6; margin:0; padding-left:20px; color:oklch(0.34 0.014 250);">
+        <li>Descrizioni nel passato: luoghi, persone, tempo, età, stati d’animo.</li>
+        <li>Abitudini e azioni ripetute nel passato.</li>
+        <li>Azioni in corso quando ne succede un’altra, o azioni parallele con <em>mentre</em>.</li>
+        <li>Richieste cortesi: <em>volevo chiedere…</em></li>
+      </ul>
+      <div style="font-family:'IBM Plex Mono',monospace; font-size:12px; color:oklch(0.5 0.1 198); margin:16px 0 6px;">verbi regolari</div>
+      <div class="vt-wrap" tabindex="0" role="region" aria-label="Imperfetto, verbi regolari">
+        <table class="vt" style="font-family:'Source Serif 4',serif; font-size:15.5px; color:oklch(0.34 0.014 250);">
+          <thead><tr><th scope="col"><span class="vh">persona</span></th><th scope="col">parlare</th><th scope="col">credere</th><th scope="col">dormire</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">io</th><td>parlavo</td><td>credevo</td><td>dormivo</td></tr>
+            <tr><th scope="row">tu</th><td>parlavi</td><td>credevi</td><td>dormivi</td></tr>
+            <tr><th scope="row">lui / lei</th><td>parlava</td><td>credeva</td><td>dormiva</td></tr>
+            <tr><th scope="row">noi</th><td>parlavamo</td><td>credevamo</td><td>dormivamo</td></tr>
+            <tr><th scope="row">voi</th><td>parlavate</td><td>credevate</td><td>dormivate</td></tr>
+            <tr><th scope="row">loro</th><td>parlavano</td><td>credevano</td><td>dormivano</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div style="font-family:'IBM Plex Mono',monospace; font-size:12px; color:oklch(0.5 0.1 198); margin:16px 0 6px;">verbi irregolari</div>
+      <div class="vt-wrap" tabindex="0" role="region" aria-label="Imperfetto, verbi irregolari">
+        <table class="vt" style="font-family:'Source Serif 4',serif; font-size:15.5px; color:oklch(0.34 0.014 250);">
+          <thead><tr><th scope="col"><span class="vh">persona</span></th><th scope="col">essere</th><th scope="col">fare</th><th scope="col">dire</th><th scope="col">bere</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">io</th><td><span class="ir">ero</span></td><td><span class="ir">facevo</span></td><td><span class="ir">dicevo</span></td><td><span class="ir">bevevo</span></td></tr>
+            <tr><th scope="row">tu</th><td><span class="ir">eri</span></td><td><span class="ir">facevi</span></td><td><span class="ir">dicevi</span></td><td><span class="ir">bevevi</span></td></tr>
+            <tr><th scope="row">lui / lei</th><td><span class="ir">era</span></td><td><span class="ir">faceva</span></td><td><span class="ir">diceva</span></td><td><span class="ir">beveva</span></td></tr>
+            <tr><th scope="row">noi</th><td><span class="ir">eravamo</span></td><td><span class="ir">facevamo</span></td><td><span class="ir">dicevamo</span></td><td><span class="ir">bevevamo</span></td></tr>
+            <tr><th scope="row">voi</th><td><span class="ir">eravate</span></td><td><span class="ir">facevate</span></td><td><span class="ir">dicevate</span></td><td><span class="ir">bevevate</span></td></tr>
+            <tr><th scope="row">loro</th><td><span class="ir">erano</span></td><td><span class="ir">facevano</span></td><td><span class="ir">dicevano</span></td><td><span class="ir">bevevano</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div style="font-family:'IBM Plex Mono',monospace; font-size:12px; color:oklch(0.5 0.1 198); margin:16px 0 6px;">esempi</div>
+      <ul style="font-family:'Source Serif 4',serif; font-style:italic; font-size:16px; line-height:1.6; margin:0; padding-left:20px; color:oklch(0.34 0.014 250);">
+        <li>Da bambino <strong>abitavo</strong> vicino al mare.</li>
+        <li><strong>Era</strong> tardi e <strong>faceva</strong> freddo.</li>
+        <li>Ogni estate <strong>andavamo</strong> dai nonni.</li>
+        <li>Mentre <strong>cucinavo</strong>, è arrivato Marco.</li>
+      </ul>
+    </div>
+    <div style="border:1px solid oklch(0.86 0.03 245); border-left:3px solid oklch(0.46 0.15 248); background:oklch(0.975 0.018 245); padding:20px 24px; margin:0 0 18px;">
+      <div style="font-family:'Source Serif 4',serif; font-weight:600; font-size:18px; margin-bottom:8px; color:oklch(0.28 0.02 250);">Passato prossimo o imperfetto?</div>
+      <div class="frow" style="display:grid; grid-template-columns:210px 1fr; gap:16px; align-items:baseline; padding:10px 0; border-top:1px solid oklch(0.9 0.012 235);"><span style="font-family:'IBM Plex Mono',monospace; font-size:12.5px; color:oklch(0.46 0.15 248);">fatto concluso</span><span style="font-family:'Source Serif 4',serif; font-size:15.5px; line-height:1.55; color:oklch(0.4 0.014 250);"><strong>Passato prossimo</strong>: <em>Ieri ho studiato tre ore.</em></span></div>
+      <div class="frow" style="display:grid; grid-template-columns:210px 1fr; gap:16px; align-items:baseline; padding:10px 0; border-top:1px solid oklch(0.9 0.012 235);"><span style="font-family:'IBM Plex Mono',monospace; font-size:12.5px; color:oklch(0.46 0.15 248);">situazione, abitudine</span><span style="font-family:'Source Serif 4',serif; font-size:15.5px; line-height:1.55; color:oklch(0.4 0.014 250);"><strong>Imperfetto</strong>: <em>Da studente studiavo di notte.</em></span></div>
+      <div class="frow" style="display:grid; grid-template-columns:210px 1fr; gap:16px; align-items:baseline; padding:10px 0; border-top:1px solid oklch(0.9 0.012 235);"><span style="font-family:'IBM Plex Mono',monospace; font-size:12.5px; color:oklch(0.46 0.15 248);">azione che interrompe</span><span style="font-family:'Source Serif 4',serif; font-size:15.5px; line-height:1.55; color:oklch(0.4 0.014 250);"><strong>Imperfetto</strong> per lo sfondo, <strong>passato prossimo</strong> per l’evento: <em>Dormivo quando è suonato il telefono.</em></span></div>
+      <div class="frow" style="display:grid; grid-template-columns:210px 1fr; gap:16px; align-items:baseline; padding:10px 0; border-top:1px solid oklch(0.9 0.012 235);"><span style="font-family:'IBM Plex Mono',monospace; font-size:12.5px; color:oklch(0.46 0.15 248);">sapere, conoscere</span><span style="font-family:'Source Serif 4',serif; font-size:15.5px; line-height:1.55; color:oklch(0.4 0.014 250);">Il significato cambia: <em>sapevo</em> (ero già informato) e <em>ho saputo</em> (ho ricevuto la notizia); <em>conoscevo</em> e <em>ho conosciuto</em> (ho incontrato per la prima volta).</span></div>
+    </div>
+    <div id="trapassato-prossimo" class="card" style="border:1px solid oklch(0.88 0.012 235); background:#fff; padding:20px 22px; margin:0 0 18px; scroll-margin-top:90px;">
+      <div style="display:flex; align-items:baseline; justify-content:space-between; gap:4px 16px; flex-wrap:wrap;">
+        <h3 style="font-family:'Source Serif 4',serif; font-weight:600; font-size:20px; margin:0; color:oklch(0.26 0.014 250);">Trapassato prossimo</h3>
+        <div style="font-family:'IBM Plex Mono',monospace; font-size:12.5px; color:oklch(0.46 0.15 248);">imperfetto di avere / essere + participio</div>
+      </div>
+      <div style="font-family:'IBM Plex Mono',monospace; font-size:12px; color:oklch(0.5 0.1 198); margin:16px 0 6px;">quando si usa</div>
+      <ul style="font-family:'Source Serif 4',serif; font-size:16px; line-height:1.6; margin:0; padding-left:20px; color:oklch(0.34 0.014 250);">
+        <li>Un’azione passata avvenuta <strong>prima</strong> di un’altra azione passata.</li>
+      </ul>
+      <div class="vt-wrap" tabindex="0" role="region" aria-label="Trapassato prossimo">
+        <table class="vt" style="font-family:'Source Serif 4',serif; font-size:15.5px; color:oklch(0.34 0.014 250);">
+          <thead><tr><th scope="col"><span class="vh">persona</span></th><th scope="col">parlare (avere)</th><th scope="col">andare (essere)</th><th scope="col">alzarsi (riflessivo)</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">io</th><td>avevo parlato</td><td>ero andato/a</td><td>mi ero alzato/a</td></tr>
+            <tr><th scope="row">tu</th><td>avevi parlato</td><td>eri andato/a</td><td>ti eri alzato/a</td></tr>
+            <tr><th scope="row">lui / lei</th><td>aveva parlato</td><td>era andato/a</td><td>si era alzato/a</td></tr>
+            <tr><th scope="row">noi</th><td>avevamo parlato</td><td>eravamo andati/e</td><td>ci eravamo alzati/e</td></tr>
+            <tr><th scope="row">voi</th><td>avevate parlato</td><td>eravate andati/e</td><td>vi eravate alzati/e</td></tr>
+            <tr><th scope="row">loro</th><td>avevano parlato</td><td>erano andati/e</td><td>si erano alzati/e</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div style="font-family:'IBM Plex Mono',monospace; font-size:12px; color:oklch(0.5 0.1 198); margin:16px 0 6px;">esempi</div>
+      <ul style="font-family:'Source Serif 4',serif; font-style:italic; font-size:16px; line-height:1.6; margin:0; padding-left:20px; color:oklch(0.34 0.014 250);">
+        <li>Quando sono arrivato, il treno <strong>era</strong> già <strong>partito</strong>.</li>
+        <li>Non avevo fame perché <strong>avevo mangiato</strong> tardi.</li>
+        <li>Mi ha restituito il libro che gli <strong>avevo prestato</strong>.</li>
+      </ul>
+    </div>
+    <div id="passato-remoto" class="card" style="border:1px solid oklch(0.88 0.012 235); background:#fff; padding:20px 22px; margin:0 0 18px; scroll-margin-top:90px;">
+      <div style="display:flex; align-items:baseline; justify-content:space-between; gap:4px 16px; flex-wrap:wrap;">
+        <h3 style="font-family:'Source Serif 4',serif; font-weight:600; font-size:20px; margin:0; color:oklch(0.26 0.014 250);">Passato remoto</h3>
+        <div style="font-family:'IBM Plex Mono',monospace; font-size:12.5px; color:oklch(0.46 0.15 248);">parl-ai · cred-ei / -etti · dorm-ii</div>
+      </div>
+      <div style="font-family:'IBM Plex Mono',monospace; font-size:12px; color:oklch(0.5 0.1 198); margin:16px 0 6px;">quando si usa</div>
+      <ul style="font-family:'Source Serif 4',serif; font-size:16px; line-height:1.6; margin:0; padding-left:20px; color:oklch(0.34 0.014 250);">
+        <li>Azioni concluse in un passato sentito come lontano, senza legame con il presente.</li>
+        <li>Testi storici, letteratura, fiabe e biografie.</li>
+        <li>Nella lingua parlata è più frequente in Toscana e nel Sud; altrove si usa di solito il passato prossimo.</li>
+      </ul>
+      <div style="font-family:'IBM Plex Mono',monospace; font-size:12px; color:oklch(0.5 0.1 198); margin:16px 0 6px;">verbi regolari</div>
+      <div class="vt-wrap" tabindex="0" role="region" aria-label="Passato remoto, verbi regolari">
+        <table class="vt" style="font-family:'Source Serif 4',serif; font-size:15.5px; color:oklch(0.34 0.014 250);">
+          <thead><tr><th scope="col"><span class="vh">persona</span></th><th scope="col">parlare</th><th scope="col">credere</th><th scope="col">dormire</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">io</th><td>parlai</td><td>credei (-etti)</td><td>dormii</td></tr>
+            <tr><th scope="row">tu</th><td>parlasti</td><td>credesti</td><td>dormisti</td></tr>
+            <tr><th scope="row">lui / lei</th><td>parlò</td><td>credé (-ette)</td><td>dormì</td></tr>
+            <tr><th scope="row">noi</th><td>parlammo</td><td>credemmo</td><td>dormimmo</td></tr>
+            <tr><th scope="row">voi</th><td>parlaste</td><td>credeste</td><td>dormiste</td></tr>
+            <tr><th scope="row">loro</th><td>parlarono</td><td>crederono (-ettero)</td><td>dormirono</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div style="font-family:'IBM Plex Mono',monospace; font-size:12px; color:oklch(0.5 0.1 198); margin:16px 0 6px;">verbi irregolari molto usati</div>
+      <div class="vt-wrap" tabindex="0" role="region" aria-label="Passato remoto, verbi irregolari">
+        <table class="vt" style="font-family:'Source Serif 4',serif; font-size:15.5px; color:oklch(0.34 0.014 250);">
+          <thead><tr><th scope="col"><span class="vh">persona</span></th><th scope="col">essere</th><th scope="col">avere</th><th scope="col">fare</th><th scope="col">dire</th><th scope="col">stare</th><th scope="col">dare</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">io</th><td><span class="ir">fui</span></td><td><span class="ir">ebbi</span></td><td><span class="ir">feci</span></td><td><span class="ir">dissi</span></td><td><span class="ir">stetti</span></td><td><span class="ir">diedi</span></td></tr>
+            <tr><th scope="row">tu</th><td><span class="ir">fosti</span></td><td>avesti</td><td><span class="ir">facesti</span></td><td><span class="ir">dicesti</span></td><td><span class="ir">stesti</span></td><td><span class="ir">desti</span></td></tr>
+            <tr><th scope="row">lui / lei</th><td><span class="ir">fu</span></td><td><span class="ir">ebbe</span></td><td><span class="ir">fece</span></td><td><span class="ir">disse</span></td><td><span class="ir">stette</span></td><td><span class="ir">diede</span></td></tr>
+            <tr><th scope="row">noi</th><td><span class="ir">fummo</span></td><td>avemmo</td><td><span class="ir">facemmo</span></td><td><span class="ir">dicemmo</span></td><td><span class="ir">stemmo</span></td><td><span class="ir">demmo</span></td></tr>
+            <tr><th scope="row">voi</th><td><span class="ir">foste</span></td><td>aveste</td><td><span class="ir">faceste</span></td><td><span class="ir">diceste</span></td><td><span class="ir">steste</span></td><td><span class="ir">deste</span></td></tr>
+            <tr><th scope="row">loro</th><td><span class="ir">furono</span></td><td><span class="ir">ebbero</span></td><td><span class="ir">fecero</span></td><td><span class="ir">dissero</span></td><td><span class="ir">stettero</span></td><td><span class="ir">diedero</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div style="font-family:'IBM Plex Mono',monospace; font-size:12px; color:oklch(0.5 0.1 198); margin:16px 0 6px;">irregolari solo in io, lui / lei, loro</div>
+      <div class="vt-wrap" tabindex="0" role="region" aria-label="Passato remoto, altri verbi irregolari">
+        <table class="vt" style="font-family:'Source Serif 4',serif; font-size:15.5px; color:oklch(0.34 0.014 250);">
+          <thead><tr><th scope="col"><span class="vh">persona</span></th><th scope="col">venire</th><th scope="col">vedere</th><th scope="col">scrivere</th><th scope="col">prendere</th><th scope="col">nascere</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">io</th><td><span class="ir">venni</span></td><td><span class="ir">vidi</span></td><td><span class="ir">scrissi</span></td><td><span class="ir">presi</span></td><td><span class="ir">nacqui</span></td></tr>
+            <tr><th scope="row">tu</th><td>venisti</td><td>vedesti</td><td>scrivesti</td><td>prendesti</td><td>nascesti</td></tr>
+            <tr><th scope="row">lui / lei</th><td><span class="ir">venne</span></td><td><span class="ir">vide</span></td><td><span class="ir">scrisse</span></td><td><span class="ir">prese</span></td><td><span class="ir">nacque</span></td></tr>
+            <tr><th scope="row">noi</th><td>venimmo</td><td>vedemmo</td><td>scrivemmo</td><td>prendemmo</td><td>nascemmo</td></tr>
+            <tr><th scope="row">voi</th><td>veniste</td><td>vedeste</td><td>scriveste</td><td>prendeste</td><td>nasceste</td></tr>
+            <tr><th scope="row">loro</th><td><span class="ir">vennero</span></td><td><span class="ir">videro</span></td><td><span class="ir">scrissero</span></td><td><span class="ir">presero</span></td><td><span class="ir">nacquero</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div style="font-family:'IBM Plex Mono',monospace; font-size:12px; color:oklch(0.5 0.1 198); margin:16px 0 6px;">esempi</div>
+      <ul style="font-family:'Source Serif 4',serif; font-style:italic; font-size:16px; line-height:1.6; margin:0; padding-left:20px; color:oklch(0.34 0.014 250);">
+        <li>Dante <strong>nacque</strong> a Firenze nel 1265.</li>
+        <li>Galileo <strong>scrisse</strong> il <em>Dialogo</em> in italiano.</li>
+        <li>Il lupo <strong>bussò</strong> alla porta e <strong>disse</strong>: «Aprimi!»</li>
+      </ul>
+    </div>
+    <div id="trapassato-remoto" class="card" style="border:1px solid oklch(0.88 0.012 235); background:#fff; padding:20px 22px; margin:0 0 18px; scroll-margin-top:90px;">
+      <div style="display:flex; align-items:baseline; justify-content:space-between; gap:4px 16px; flex-wrap:wrap;">
+        <h3 style="font-family:'Source Serif 4',serif; font-weight:600; font-size:20px; margin:0; color:oklch(0.26 0.014 250);">Trapassato remoto</h3>
+        <div style="font-family:'IBM Plex Mono',monospace; font-size:12.5px; color:oklch(0.46 0.15 248);">passato remoto di avere / essere + participio</div>
+      </div>
+      <div style="font-family:'IBM Plex Mono',monospace; font-size:12px; color:oklch(0.5 0.1 198); margin:16px 0 6px;">quando si usa</div>
+      <ul style="font-family:'Source Serif 4',serif; font-size:16px; line-height:1.6; margin:0; padding-left:20px; color:oklch(0.34 0.014 250);">
+        <li>Un’azione conclusa subito <strong>prima</strong> di un’altra al passato remoto, dopo <em>quando, dopo che, (non) appena</em>.</li>
+        <li>È un tempo raro, quasi solo letterario.</li>
+      </ul>
+      <div class="vt-wrap" tabindex="0" role="region" aria-label="Trapassato remoto">
+        <table class="vt" style="font-family:'Source Serif 4',serif; font-size:15.5px; color:oklch(0.34 0.014 250);">
+          <thead><tr><th scope="col"><span class="vh">persona</span></th><th scope="col">parlare (avere)</th><th scope="col">andare (essere)</th><th scope="col">alzarsi (riflessivo)</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">io</th><td>ebbi parlato</td><td>fui andato/a</td><td>mi fui alzato/a</td></tr>
+            <tr><th scope="row">tu</th><td>avesti parlato</td><td>fosti andato/a</td><td>ti fosti alzato/a</td></tr>
+            <tr><th scope="row">lui / lei</th><td>ebbe parlato</td><td>fu andato/a</td><td>si fu alzato/a</td></tr>
+            <tr><th scope="row">noi</th><td>avemmo parlato</td><td>fummo andati/e</td><td>ci fummo alzati/e</td></tr>
+            <tr><th scope="row">voi</th><td>aveste parlato</td><td>foste andati/e</td><td>vi foste alzati/e</td></tr>
+            <tr><th scope="row">loro</th><td>ebbero parlato</td><td>furono andati/e</td><td>si furono alzati/e</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div style="font-family:'IBM Plex Mono',monospace; font-size:12px; color:oklch(0.5 0.1 198); margin:16px 0 6px;">esempi</div>
+      <ul style="font-family:'Source Serif 4',serif; font-style:italic; font-size:16px; line-height:1.6; margin:0; padding-left:20px; color:oklch(0.34 0.014 250);">
+        <li>Dopo che <strong>ebbe finito</strong> la lettera, uscì.</li>
+        <li>Appena <strong>furono arrivati</strong>, cominciò a piovere.</li>
+      </ul>
+    </div>
+    <div id="futuro-semplice" class="card" style="border:1px solid oklch(0.88 0.012 235); background:#fff; padding:20px 22px; margin:0 0 18px; scroll-margin-top:90px;">
+      <div style="display:flex; align-items:baseline; justify-content:space-between; gap:4px 16px; flex-wrap:wrap;">
+        <h3 style="font-family:'Source Serif 4',serif; font-weight:600; font-size:20px; margin:0; color:oklch(0.26 0.014 250);">Futuro semplice</h3>
+        <div style="font-family:'IBM Plex Mono',monospace; font-size:12.5px; color:oklch(0.46 0.15 248);">parler-ò · creder-ò · dormir-ò</div>
+      </div>
+      <div style="font-family:'IBM Plex Mono',monospace; font-size:12px; color:oklch(0.5 0.1 198); margin:16px 0 6px;">quando si usa</div>
+      <ul style="font-family:'Source Serif 4',serif; font-size:16px; line-height:1.6; margin:0; padding-left:20px; color:oklch(0.34 0.014 250);">
+        <li>Azioni future, previsioni e promesse.</li>
+        <li>Supposizioni sul presente: <em>saranno le otto</em> (= probabilmente sono le otto).</li>
+        <li>Dopo <em>se</em> e <em>quando</em>, se anche la frase principale è al futuro.</li>
+      </ul>
+      <div class="vt-wrap" tabindex="0" role="region" aria-label="Futuro semplice">
+        <table class="vt" style="font-family:'Source Serif 4',serif; font-size:15.5px; color:oklch(0.34 0.014 250);">
+          <thead><tr><th scope="col"><span class="vh">persona</span></th><th scope="col">parlare</th><th scope="col">credere</th><th scope="col">dormire</th><th scope="col">essere</th><th scope="col">avere</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">io</th><td>parlerò</td><td>crederò</td><td>dormirò</td><td><span class="ir">sarò</span></td><td><span class="ir">avrò</span></td></tr>
+            <tr><th scope="row">tu</th><td>parlerai</td><td>crederai</td><td>dormirai</td><td><span class="ir">sarai</span></td><td><span class="ir">avrai</span></td></tr>
+            <tr><th scope="row">lui / lei</th><td>parlerà</td><td>crederà</td><td>dormirà</td><td><span class="ir">sarà</span></td><td><span class="ir">avrà</span></td></tr>
+            <tr><th scope="row">noi</th><td>parleremo</td><td>crederemo</td><td>dormiremo</td><td><span class="ir">saremo</span></td><td><span class="ir">avremo</span></td></tr>
+            <tr><th scope="row">voi</th><td>parlerete</td><td>crederete</td><td>dormirete</td><td><span class="ir">sarete</span></td><td><span class="ir">avrete</span></td></tr>
+            <tr><th scope="row">loro</th><td>parleranno</td><td>crederanno</td><td>dormiranno</td><td><span class="ir">saranno</span></td><td><span class="ir">avranno</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div style="font-family:'IBM Plex Mono',monospace; font-size:12px; color:oklch(0.5 0.1 198); margin:16px 0 6px;">radici irregolari · valgono anche per il condizionale</div>
+      <div class="vt-wrap" tabindex="0" role="region" aria-label="Radici irregolari del futuro e del condizionale">
+        <table class="vt" style="font-family:'Source Serif 4',serif; font-size:15.5px; color:oklch(0.34 0.014 250);">
+          <thead><tr><th scope="col">infinito</th><th scope="col">futuro</th><th scope="col">condizionale</th><th scope="col">infinito</th><th scope="col">futuro</th><th scope="col">condizionale</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">andare</th><td><span class="ir">andrò</span></td><td><span class="ir">andrei</span></td><td><strong>bere</strong></td><td><span class="ir">berrò</span></td><td><span class="ir">berrei</span></td></tr>
+            <tr><th scope="row">dovere</th><td><span class="ir">dovrò</span></td><td><span class="ir">dovrei</span></td><td><strong>rimanere</strong></td><td><span class="ir">rimarrò</span></td><td><span class="ir">rimarrei</span></td></tr>
+            <tr><th scope="row">potere</th><td><span class="ir">potrò</span></td><td><span class="ir">potrei</span></td><td><strong>tenere</strong></td><td><span class="ir">terrò</span></td><td><span class="ir">terrei</span></td></tr>
+            <tr><th scope="row">sapere</th><td><span class="ir">saprò</span></td><td><span class="ir">saprei</span></td><td><strong>venire</strong></td><td><span class="ir">verrò</span></td><td><span class="ir">verrei</span></td></tr>
+            <tr><th scope="row">vedere</th><td><span class="ir">vedrò</span></td><td><span class="ir">vedrei</span></td><td><strong>volere</strong></td><td><span class="ir">vorrò</span></td><td><span class="ir">vorrei</span></td></tr>
+            <tr><th scope="row">vivere</th><td><span class="ir">vivrò</span></td><td><span class="ir">vivrei</span></td><td><strong>fare</strong></td><td><span class="ir">farò</span></td><td><span class="ir">farei</span></td></tr>
+            <tr><th scope="row">dare</th><td><span class="ir">darò</span></td><td><span class="ir">darei</span></td><td><strong>stare</strong></td><td><span class="ir">starò</span></td><td><span class="ir">starei</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p style="font-family:'Source Serif 4',serif; font-size:15px; line-height:1.6; margin:12px 0 0; color:oklch(0.4 0.014 250);">Ortografia: <em>cercare</em> → <em>cercherò</em>, <em>pagare</em> → <em>pagherò</em>, <em>cominciare</em> → <em>comincerò</em>, <em>mangiare</em> → <em>mangerò</em>.</p>
+      <div style="font-family:'IBM Plex Mono',monospace; font-size:12px; color:oklch(0.5 0.1 198); margin:16px 0 6px;">esempi</div>
+      <ul style="font-family:'Source Serif 4',serif; font-style:italic; font-size:16px; line-height:1.6; margin:0; padding-left:20px; color:oklch(0.34 0.014 250);">
+        <li>L’anno prossimo <strong>andrò</strong> a Roma.</li>
+        <li>Quando <strong>arriverai</strong>, ti <strong>verrò</strong> a prendere.</li>
+        <li>Dov’è Paolo? <strong>Sarà</strong> in biblioteca.</li>
+      </ul>
+    </div>
+    <div id="futuro-anteriore" class="card" style="border:1px solid oklch(0.88 0.012 235); background:#fff; padding:20px 22px; margin:0 0 18px; scroll-margin-top:90px;">
+      <div style="display:flex; align-items:baseline; justify-content:space-between; gap:4px 16px; flex-wrap:wrap;">
+        <h3 style="font-family:'Source Serif 4',serif; font-weight:600; font-size:20px; margin:0; color:oklch(0.26 0.014 250);">Futuro anteriore</h3>
+        <div style="font-family:'IBM Plex Mono',monospace; font-size:12.5px; color:oklch(0.46 0.15 248);">futuro di avere / essere + participio</div>
+      </div>
+      <div style="font-family:'IBM Plex Mono',monospace; font-size:12px; color:oklch(0.5 0.1 198); margin:16px 0 6px;">quando si usa</div>
+      <ul style="font-family:'Source Serif 4',serif; font-size:16px; line-height:1.6; margin:0; padding-left:20px; color:oklch(0.34 0.014 250);">
+        <li>Un’azione futura conclusa <strong>prima</strong> di un’altra azione futura.</li>
+        <li>Supposizioni sul passato: <em>avrà perso il treno</em>.</li>
+      </ul>
+      <div class="vt-wrap" tabindex="0" role="region" aria-label="Futuro anteriore">
+        <table class="vt" style="font-family:'Source Serif 4',serif; font-size:15.5px; color:oklch(0.34 0.014 250);">
+          <thead><tr><th scope="col"><span class="vh">persona</span></th><th scope="col">parlare (avere)</th><th scope="col">andare (essere)</th><th scope="col">alzarsi (riflessivo)</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">io</th><td>avrò parlato</td><td>sarò andato/a</td><td>mi sarò alzato/a</td></tr>
+            <tr><th scope="row">tu</th><td>avrai parlato</td><td>sarai andato/a</td><td>ti sarai alzato/a</td></tr>
+            <tr><th scope="row">lui / lei</th><td>avrà parlato</td><td>sarà andato/a</td><td>si sarà alzato/a</td></tr>
+            <tr><th scope="row">noi</th><td>avremo parlato</td><td>saremo andati/e</td><td>ci saremo alzati/e</td></tr>
+            <tr><th scope="row">voi</th><td>avrete parlato</td><td>sarete andati/e</td><td>vi sarete alzati/e</td></tr>
+            <tr><th scope="row">loro</th><td>avranno parlato</td><td>saranno andati/e</td><td>si saranno alzati/e</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div style="font-family:'IBM Plex Mono',monospace; font-size:12px; color:oklch(0.5 0.1 198); margin:16px 0 6px;">esempi</div>
+      <ul style="font-family:'Source Serif 4',serif; font-style:italic; font-size:16px; line-height:1.6; margin:0; padding-left:20px; color:oklch(0.34 0.014 250);">
+        <li>Quando <strong>avrò finito</strong> la tesi, farò un viaggio.</li>
+        <li>Non risponde: <strong>sarà</strong> già <strong>uscita</strong>.</li>
+      </ul>
+    </div>
+
+    <h2 id="condizionale" style="font-family:'Source Serif 4',serif; font-weight:600; font-size:23px; margin:44px 0 16px; color:oklch(0.26 0.014 250); padding-bottom:8px; border-bottom:1px solid oklch(0.9 0.012 235); scroll-margin-top:90px;">3 · Condizionale</h2>
+    <p style="font-family:'Source Serif 4',serif; font-size:17px; line-height:1.75; margin:0 0 14px; color:oklch(0.34 0.014 250);">È il modo della possibilità, del desiderio e della cortesia.</p>
+    <div id="condizionale-presente" class="card" style="border:1px solid oklch(0.88 0.012 235); background:#fff; padding:20px 22px; margin:0 0 18px; scroll-margin-top:90px;">
+      <div style="display:flex; align-items:baseline; justify-content:space-between; gap:4px 16px; flex-wrap:wrap;">
+        <h3 style="font-family:'Source Serif 4',serif; font-weight:600; font-size:20px; margin:0; color:oklch(0.26 0.014 250);">Condizionale presente</h3>
+        <div style="font-family:'IBM Plex Mono',monospace; font-size:12.5px; color:oklch(0.46 0.15 248);">parler-ei · creder-ei · dormir-ei</div>
+      </div>
+      <div style="font-family:'IBM Plex Mono',monospace; font-size:12px; color:oklch(0.5 0.1 198); margin:16px 0 6px;">quando si usa</div>
+      <ul style="font-family:'Source Serif 4',serif; font-size:16px; line-height:1.6; margin:0; padding-left:20px; color:oklch(0.34 0.014 250);">
+        <li>Richieste cortesi.</li>
+        <li>Desideri e intenzioni.</li>
+        <li>Consigli e opinioni espresse con prudenza.</li>
+        <li>Conseguenza di un’ipotesi possibile (vedi il periodo ipotetico).</li>
+      </ul>
+      <div class="vt-wrap" tabindex="0" role="region" aria-label="Condizionale presente">
+        <table class="vt" style="font-family:'Source Serif 4',serif; font-size:15.5px; color:oklch(0.34 0.014 250);">
+          <thead><tr><th scope="col"><span class="vh">persona</span></th><th scope="col">parlare</th><th scope="col">essere</th><th scope="col">avere</th><th scope="col">volere</th><th scope="col">potere</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">io</th><td>parlerei</td><td><span class="ir">sarei</span></td><td><span class="ir">avrei</span></td><td><span class="ir">vorrei</span></td><td><span class="ir">potrei</span></td></tr>
+            <tr><th scope="row">tu</th><td>parleresti</td><td><span class="ir">saresti</span></td><td><span class="ir">avresti</span></td><td><span class="ir">vorresti</span></td><td><span class="ir">potresti</span></td></tr>
+            <tr><th scope="row">lui / lei</th><td>parlerebbe</td><td><span class="ir">sarebbe</span></td><td><span class="ir">avrebbe</span></td><td><span class="ir">vorrebbe</span></td><td><span class="ir">potrebbe</span></td></tr>
+            <tr><th scope="row">noi</th><td>parleremmo</td><td><span class="ir">saremmo</span></td><td><span class="ir">avremmo</span></td><td><span class="ir">vorremmo</span></td><td><span class="ir">potremmo</span></td></tr>
+            <tr><th scope="row">voi</th><td>parlereste</td><td><span class="ir">sareste</span></td><td><span class="ir">avreste</span></td><td><span class="ir">vorreste</span></td><td><span class="ir">potreste</span></td></tr>
+            <tr><th scope="row">loro</th><td>parlerebbero</td><td><span class="ir">sarebbero</span></td><td><span class="ir">avrebbero</span></td><td><span class="ir">vorrebbero</span></td><td><span class="ir">potrebbero</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p style="font-family:'Source Serif 4',serif; font-size:15px; line-height:1.6; margin:12px 0 0; color:oklch(0.4 0.014 250);">La radice è la stessa del futuro. Attenzione: <em>parleremo</em> è futuro, <em>parleremmo</em> è condizionale.</p>
+      <div style="font-family:'IBM Plex Mono',monospace; font-size:12px; color:oklch(0.5 0.1 198); margin:16px 0 6px;">esempi</div>
+      <ul style="font-family:'Source Serif 4',serif; font-style:italic; font-size:16px; line-height:1.6; margin:0; padding-left:20px; color:oklch(0.34 0.014 250);">
+        <li><strong>Vorrei</strong> un cornetto, per favore.</li>
+        <li><strong>Potresti</strong> aprire la finestra?</li>
+        <li><strong>Dovresti</strong> riposare un po’.</li>
+        <li>Mi <strong>piacerebbe</strong> vivere a Bologna.</li>
+      </ul>
+    </div>
+    <div id="condizionale-passato" class="card" style="border:1px solid oklch(0.88 0.012 235); background:#fff; padding:20px 22px; margin:0 0 18px; scroll-margin-top:90px;">
+      <div style="display:flex; align-items:baseline; justify-content:space-between; gap:4px 16px; flex-wrap:wrap;">
+        <h3 style="font-family:'Source Serif 4',serif; font-weight:600; font-size:20px; margin:0; color:oklch(0.26 0.014 250);">Condizionale passato</h3>
+        <div style="font-family:'IBM Plex Mono',monospace; font-size:12.5px; color:oklch(0.46 0.15 248);">condizionale di avere / essere + participio</div>
+      </div>
+      <div style="font-family:'IBM Plex Mono',monospace; font-size:12px; color:oklch(0.5 0.1 198); margin:16px 0 6px;">quando si usa</div>
+      <ul style="font-family:'Source Serif 4',serif; font-size:16px; line-height:1.6; margin:0; padding-left:20px; color:oklch(0.34 0.014 250);">
+        <li>Desideri o intenzioni che non si sono realizzati.</li>
+        <li>Il futuro visto dal passato, dopo verbi come <em>dire, pensare, sapere</em> al passato.</li>
+        <li>Notizie non confermate, soprattutto nei giornali.</li>
+      </ul>
+      <div class="vt-wrap" tabindex="0" role="region" aria-label="Condizionale passato">
+        <table class="vt" style="font-family:'Source Serif 4',serif; font-size:15.5px; color:oklch(0.34 0.014 250);">
+          <thead><tr><th scope="col"><span class="vh">persona</span></th><th scope="col">parlare (avere)</th><th scope="col">andare (essere)</th><th scope="col">alzarsi (riflessivo)</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">io</th><td>avrei parlato</td><td>sarei andato/a</td><td>mi sarei alzato/a</td></tr>
+            <tr><th scope="row">tu</th><td>avresti parlato</td><td>saresti andato/a</td><td>ti saresti alzato/a</td></tr>
+            <tr><th scope="row">lui / lei</th><td>avrebbe parlato</td><td>sarebbe andato/a</td><td>si sarebbe alzato/a</td></tr>
+            <tr><th scope="row">noi</th><td>avremmo parlato</td><td>saremmo andati/e</td><td>ci saremmo alzati/e</td></tr>
+            <tr><th scope="row">voi</th><td>avreste parlato</td><td>sareste andati/e</td><td>vi sareste alzati/e</td></tr>
+            <tr><th scope="row">loro</th><td>avrebbero parlato</td><td>sarebbero andati/e</td><td>si sarebbero alzati/e</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div style="font-family:'IBM Plex Mono',monospace; font-size:12px; color:oklch(0.5 0.1 198); margin:16px 0 6px;">esempi</div>
+      <ul style="font-family:'Source Serif 4',serif; font-style:italic; font-size:16px; line-height:1.6; margin:0; padding-left:20px; color:oklch(0.34 0.014 250);">
+        <li><strong>Sarei venuto</strong> volentieri, ma ero malato.</li>
+        <li>Ha detto che <strong>avrebbe chiamato</strong> più tardi.</li>
+        <li>Secondo i giornali, il ministro <strong>si sarebbe dimesso</strong>.</li>
+      </ul>
+    </div>
+
+    <h2 id="congiuntivo" style="font-family:'Source Serif 4',serif; font-weight:600; font-size:23px; margin:44px 0 16px; color:oklch(0.26 0.014 250); padding-bottom:8px; border-bottom:1px solid oklch(0.9 0.012 235); scroll-margin-top:90px;">4 · Congiuntivo</h2>
+    <p style="font-family:'Source Serif 4',serif; font-size:17px; line-height:1.75; margin:0 0 14px; color:oklch(0.34 0.014 250);">È il modo dell’opinione, del dubbio, del desiderio e dell’emozione. Compare soprattutto nelle frasi secondarie introdotte da <strong>che</strong>.</p>
+    <div style="border:1px solid oklch(0.86 0.03 245); border-left:3px solid oklch(0.46 0.15 248); background:oklch(0.975 0.018 245); padding:20px 24px; margin:0 0 18px;">
+      <div style="font-family:'Source Serif 4',serif; font-weight:600; font-size:18px; margin-bottom:8px; color:oklch(0.28 0.02 250);">Quando serve il congiuntivo</div>
+      <div class="frow" style="display:grid; grid-template-columns:210px 1fr; gap:16px; align-items:baseline; padding:10px 0; border-top:1px solid oklch(0.9 0.012 235);"><span style="font-family:'IBM Plex Mono',monospace; font-size:12.5px; color:oklch(0.46 0.15 248);">opinione e dubbio</span><span style="font-family:'Source Serif 4',serif; font-size:15.5px; line-height:1.55; color:oklch(0.4 0.014 250);"><em>penso che, credo che, mi sembra che, dubito che</em></span></div>
+      <div class="frow" style="display:grid; grid-template-columns:210px 1fr; gap:16px; align-items:baseline; padding:10px 0; border-top:1px solid oklch(0.9 0.012 235);"><span style="font-family:'IBM Plex Mono',monospace; font-size:12.5px; color:oklch(0.46 0.15 248);">desiderio ed emozione</span><span style="font-family:'Source Serif 4',serif; font-size:15.5px; line-height:1.55; color:oklch(0.4 0.014 250);"><em>voglio che, spero che, sono contento che, ho paura che</em></span></div>
+      <div class="frow" style="display:grid; grid-template-columns:210px 1fr; gap:16px; align-items:baseline; padding:10px 0; border-top:1px solid oklch(0.9 0.012 235);"><span style="font-family:'IBM Plex Mono',monospace; font-size:12.5px; color:oklch(0.46 0.15 248);">forme impersonali</span><span style="font-family:'Source Serif 4',serif; font-size:15.5px; line-height:1.55; color:oklch(0.4 0.014 250);"><em>è importante che, è possibile che, bisogna che</em></span></div>
+      <div class="frow" style="display:grid; grid-template-columns:210px 1fr; gap:16px; align-items:baseline; padding:10px 0; border-top:1px solid oklch(0.9 0.012 235);"><span style="font-family:'IBM Plex Mono',monospace; font-size:12.5px; color:oklch(0.46 0.15 248);">congiunzioni</span><span style="font-family:'Source Serif 4',serif; font-size:15.5px; line-height:1.55; color:oklch(0.4 0.014 250);"><em>benché, sebbene, affinché, purché, prima che, a meno che, senza che</em></span></div>
+      <div class="frow" style="display:grid; grid-template-columns:210px 1fr; gap:16px; align-items:baseline; padding:10px 0; border-top:1px solid oklch(0.9 0.012 235);"><span style="font-family:'IBM Plex Mono',monospace; font-size:12.5px; color:oklch(0.46 0.15 248);">stesso soggetto</span><span style="font-family:'Source Serif 4',serif; font-size:15.5px; line-height:1.55; color:oklch(0.4 0.014 250);">Si usa <strong>di</strong> + infinito: <em>penso di partire</em>, ma <em>penso che lui parta</em>.</span></div>
+    </div>
+    <div id="congiuntivo-presente" class="card" style="border:1px solid oklch(0.88 0.012 235); background:#fff; padding:20px 22px; margin:0 0 18px; scroll-margin-top:90px;">
+      <div style="display:flex; align-items:baseline; justify-content:space-between; gap:4px 16px; flex-wrap:wrap;">
+        <h3 style="font-family:'Source Serif 4',serif; font-weight:600; font-size:20px; margin:0; color:oklch(0.26 0.014 250);">Congiuntivo presente</h3>
+        <div style="font-family:'IBM Plex Mono',monospace; font-size:12.5px; color:oklch(0.46 0.15 248);">parl-i · cred-a · dorm-a</div>
+      </div>
+      <div style="font-family:'IBM Plex Mono',monospace; font-size:12px; color:oklch(0.5 0.1 198); margin:16px 0 6px;">quando si usa</div>
+      <ul style="font-family:'Source Serif 4',serif; font-size:16px; line-height:1.6; margin:0; padding-left:20px; color:oklch(0.34 0.014 250);">
+        <li>Azione contemporanea o futura rispetto a una frase principale al presente.</li>
+      </ul>
+      <div style="font-family:'IBM Plex Mono',monospace; font-size:12px; color:oklch(0.5 0.1 198); margin:16px 0 6px;">verbi regolari</div>
+      <div class="vt-wrap" tabindex="0" role="region" aria-label="Congiuntivo presente, verbi regolari">
+        <table class="vt" style="font-family:'Source Serif 4',serif; font-size:15.5px; color:oklch(0.34 0.014 250);">
+          <thead><tr><th scope="col"><span class="vh">persona</span></th><th scope="col">parlare</th><th scope="col">credere</th><th scope="col">dormire</th><th scope="col">finire (-isc-)</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">io</th><td>parli</td><td>creda</td><td>dorma</td><td>finisca</td></tr>
+            <tr><th scope="row">tu</th><td>parli</td><td>creda</td><td>dorma</td><td>finisca</td></tr>
+            <tr><th scope="row">lui / lei</th><td>parli</td><td>creda</td><td>dorma</td><td>finisca</td></tr>
+            <tr><th scope="row">noi</th><td>parliamo</td><td>crediamo</td><td>dormiamo</td><td>finiamo</td></tr>
+            <tr><th scope="row">voi</th><td>parliate</td><td>crediate</td><td>dormiate</td><td>finiate</td></tr>
+            <tr><th scope="row">loro</th><td>parlino</td><td>credano</td><td>dormano</td><td>finiscano</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div style="font-family:'IBM Plex Mono',monospace; font-size:12px; color:oklch(0.5 0.1 198); margin:16px 0 6px;">verbi irregolari</div>
+      <div class="vt-wrap" tabindex="0" role="region" aria-label="Congiuntivo presente, verbi irregolari">
+        <table class="vt" style="font-family:'Source Serif 4',serif; font-size:15.5px; color:oklch(0.34 0.014 250);">
+          <thead><tr><th scope="col">infinito</th><th scope="col">io / tu / lui / lei</th><th scope="col">noi</th><th scope="col">voi</th><th scope="col">loro</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">essere</th><td><span class="ir">sia</span></td><td><span class="ir">siamo</span></td><td><span class="ir">siate</span></td><td><span class="ir">siano</span></td></tr>
+            <tr><th scope="row">avere</th><td><span class="ir">abbia</span></td><td><span class="ir">abbiamo</span></td><td><span class="ir">abbiate</span></td><td><span class="ir">abbiano</span></td></tr>
+            <tr><th scope="row">andare</th><td><span class="ir">vada</span></td><td>andiamo</td><td>andiate</td><td><span class="ir">vadano</span></td></tr>
+            <tr><th scope="row">fare</th><td><span class="ir">faccia</span></td><td><span class="ir">facciamo</span></td><td><span class="ir">facciate</span></td><td><span class="ir">facciano</span></td></tr>
+            <tr><th scope="row">stare</th><td><span class="ir">stia</span></td><td>stiamo</td><td>stiate</td><td><span class="ir">stiano</span></td></tr>
+            <tr><th scope="row">dare</th><td><span class="ir">dia</span></td><td>diamo</td><td>diate</td><td><span class="ir">diano</span></td></tr>
+            <tr><th scope="row">venire</th><td><span class="ir">venga</span></td><td>veniamo</td><td>veniate</td><td><span class="ir">vengano</span></td></tr>
+            <tr><th scope="row">dire</th><td><span class="ir">dica</span></td><td><span class="ir">diciamo</span></td><td><span class="ir">diciate</span></td><td><span class="ir">dicano</span></td></tr>
+            <tr><th scope="row">uscire</th><td><span class="ir">esca</span></td><td>usciamo</td><td>usciate</td><td><span class="ir">escano</span></td></tr>
+            <tr><th scope="row">sapere</th><td><span class="ir">sappia</span></td><td><span class="ir">sappiamo</span></td><td><span class="ir">sappiate</span></td><td><span class="ir">sappiano</span></td></tr>
+            <tr><th scope="row">potere</th><td><span class="ir">possa</span></td><td><span class="ir">possiamo</span></td><td><span class="ir">possiate</span></td><td><span class="ir">possano</span></td></tr>
+            <tr><th scope="row">volere</th><td><span class="ir">voglia</span></td><td><span class="ir">vogliamo</span></td><td><span class="ir">vogliate</span></td><td><span class="ir">vogliano</span></td></tr>
+            <tr><th scope="row">dovere</th><td><span class="ir">debba</span></td><td><span class="ir">dobbiamo</span></td><td><span class="ir">dobbiate</span></td><td><span class="ir">debbano</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div style="font-family:'IBM Plex Mono',monospace; font-size:12px; color:oklch(0.5 0.1 198); margin:16px 0 6px;">esempi</div>
+      <ul style="font-family:'Source Serif 4',serif; font-style:italic; font-size:16px; line-height:1.6; margin:0; padding-left:20px; color:oklch(0.34 0.014 250);">
+        <li>Penso che Anna <strong>abbia</strong> ragione.</li>
+        <li>Spero che tu <strong>stia</strong> bene.</li>
+        <li>È importante che voi <strong>siate</strong> puntuali.</li>
+        <li>Usciamo prima che <strong>faccia</strong> buio.</li>
+      </ul>
+    </div>
+    <div id="congiuntivo-passato" class="card" style="border:1px solid oklch(0.88 0.012 235); background:#fff; padding:20px 22px; margin:0 0 18px; scroll-margin-top:90px;">
+      <div style="display:flex; align-items:baseline; justify-content:space-between; gap:4px 16px; flex-wrap:wrap;">
+        <h3 style="font-family:'Source Serif 4',serif; font-weight:600; font-size:20px; margin:0; color:oklch(0.26 0.014 250);">Congiuntivo passato</h3>
+        <div style="font-family:'IBM Plex Mono',monospace; font-size:12.5px; color:oklch(0.46 0.15 248);">congiuntivo presente di avere / essere + participio</div>
+      </div>
+      <div style="font-family:'IBM Plex Mono',monospace; font-size:12px; color:oklch(0.5 0.1 198); margin:16px 0 6px;">quando si usa</div>
+      <ul style="font-family:'Source Serif 4',serif; font-size:16px; line-height:1.6; margin:0; padding-left:20px; color:oklch(0.34 0.014 250);">
+        <li>Azione avvenuta <strong>prima</strong> rispetto a una frase principale al presente.</li>
+      </ul>
+      <div class="vt-wrap" tabindex="0" role="region" aria-label="Congiuntivo passato">
+        <table class="vt" style="font-family:'Source Serif 4',serif; font-size:15.5px; color:oklch(0.34 0.014 250);">
+          <thead><tr><th scope="col"><span class="vh">persona</span></th><th scope="col">parlare (avere)</th><th scope="col">andare (essere)</th><th scope="col">alzarsi (riflessivo)</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">io</th><td>abbia parlato</td><td>sia andato/a</td><td>mi sia alzato/a</td></tr>
+            <tr><th scope="row">tu</th><td>abbia parlato</td><td>sia andato/a</td><td>ti sia alzato/a</td></tr>
+            <tr><th scope="row">lui / lei</th><td>abbia parlato</td><td>sia andato/a</td><td>si sia alzato/a</td></tr>
+            <tr><th scope="row">noi</th><td>abbiamo parlato</td><td>siamo andati/e</td><td>ci siamo alzati/e</td></tr>
+            <tr><th scope="row">voi</th><td>abbiate parlato</td><td>siate andati/e</td><td>vi siate alzati/e</td></tr>
+            <tr><th scope="row">loro</th><td>abbiano parlato</td><td>siano andati/e</td><td>si siano alzati/e</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div style="font-family:'IBM Plex Mono',monospace; font-size:12px; color:oklch(0.5 0.1 198); margin:16px 0 6px;">esempi</div>
+      <ul style="font-family:'Source Serif 4',serif; font-style:italic; font-size:16px; line-height:1.6; margin:0; padding-left:20px; color:oklch(0.34 0.014 250);">
+        <li>Credo che <strong>siano</strong> già <strong>partiti</strong>.</li>
+        <li>Sono felice che tu <strong>abbia superato</strong> l’esame.</li>
+      </ul>
+    </div>
+    <div id="congiuntivo-imperfetto" class="card" style="border:1px solid oklch(0.88 0.012 235); background:#fff; padding:20px 22px; margin:0 0 18px; scroll-margin-top:90px;">
+      <div style="display:flex; align-items:baseline; justify-content:space-between; gap:4px 16px; flex-wrap:wrap;">
+        <h3 style="font-family:'Source Serif 4',serif; font-weight:600; font-size:20px; margin:0; color:oklch(0.26 0.014 250);">Congiuntivo imperfetto</h3>
+        <div style="font-family:'IBM Plex Mono',monospace; font-size:12.5px; color:oklch(0.46 0.15 248);">parla-ssi · crede-ssi · dormi-ssi</div>
+      </div>
+      <div style="font-family:'IBM Plex Mono',monospace; font-size:12px; color:oklch(0.5 0.1 198); margin:16px 0 6px;">quando si usa</div>
+      <ul style="font-family:'Source Serif 4',serif; font-size:16px; line-height:1.6; margin:0; padding-left:20px; color:oklch(0.34 0.014 250);">
+        <li>Azione contemporanea rispetto a una frase principale al passato.</li>
+        <li>Dopo il condizionale di verbi di desiderio: <em>vorrei che…</em></li>
+        <li>Ipotesi possibili o irreali con <em>se</em>, e desideri con <em>magari</em>.</li>
+        <li>Dopo <em>come se</em>.</li>
+      </ul>
+      <div style="font-family:'IBM Plex Mono',monospace; font-size:12px; color:oklch(0.5 0.1 198); margin:16px 0 6px;">verbi regolari</div>
+      <div class="vt-wrap" tabindex="0" role="region" aria-label="Congiuntivo imperfetto, verbi regolari">
+        <table class="vt" style="font-family:'Source Serif 4',serif; font-size:15.5px; color:oklch(0.34 0.014 250);">
+          <thead><tr><th scope="col"><span class="vh">persona</span></th><th scope="col">parlare</th><th scope="col">credere</th><th scope="col">dormire</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">io</th><td>parlassi</td><td>credessi</td><td>dormissi</td></tr>
+            <tr><th scope="row">tu</th><td>parlassi</td><td>credessi</td><td>dormissi</td></tr>
+            <tr><th scope="row">lui / lei</th><td>parlasse</td><td>credesse</td><td>dormisse</td></tr>
+            <tr><th scope="row">noi</th><td>parlassimo</td><td>credessimo</td><td>dormissimo</td></tr>
+            <tr><th scope="row">voi</th><td>parlaste</td><td>credeste</td><td>dormiste</td></tr>
+            <tr><th scope="row">loro</th><td>parlassero</td><td>credessero</td><td>dormissero</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div style="font-family:'IBM Plex Mono',monospace; font-size:12px; color:oklch(0.5 0.1 198); margin:16px 0 6px;">verbi irregolari</div>
+      <div class="vt-wrap" tabindex="0" role="region" aria-label="Congiuntivo imperfetto, verbi irregolari">
+        <table class="vt" style="font-family:'Source Serif 4',serif; font-size:15.5px; color:oklch(0.34 0.014 250);">
+          <thead><tr><th scope="col"><span class="vh">persona</span></th><th scope="col">essere</th><th scope="col">stare</th><th scope="col">dare</th><th scope="col">fare</th><th scope="col">dire</th><th scope="col">bere</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">io</th><td><span class="ir">fossi</span></td><td><span class="ir">stessi</span></td><td><span class="ir">dessi</span></td><td><span class="ir">facessi</span></td><td><span class="ir">dicessi</span></td><td><span class="ir">bevessi</span></td></tr>
+            <tr><th scope="row">tu</th><td><span class="ir">fossi</span></td><td><span class="ir">stessi</span></td><td><span class="ir">dessi</span></td><td><span class="ir">facessi</span></td><td><span class="ir">dicessi</span></td><td><span class="ir">bevessi</span></td></tr>
+            <tr><th scope="row">lui / lei</th><td><span class="ir">fosse</span></td><td><span class="ir">stesse</span></td><td><span class="ir">desse</span></td><td><span class="ir">facesse</span></td><td><span class="ir">dicesse</span></td><td><span class="ir">bevesse</span></td></tr>
+            <tr><th scope="row">noi</th><td><span class="ir">fossimo</span></td><td><span class="ir">stessimo</span></td><td><span class="ir">dessimo</span></td><td><span class="ir">facessimo</span></td><td><span class="ir">dicessimo</span></td><td><span class="ir">bevessimo</span></td></tr>
+            <tr><th scope="row">voi</th><td><span class="ir">foste</span></td><td><span class="ir">steste</span></td><td><span class="ir">deste</span></td><td><span class="ir">faceste</span></td><td><span class="ir">diceste</span></td><td><span class="ir">beveste</span></td></tr>
+            <tr><th scope="row">loro</th><td><span class="ir">fossero</span></td><td><span class="ir">stessero</span></td><td><span class="ir">dessero</span></td><td><span class="ir">facessero</span></td><td><span class="ir">dicessero</span></td><td><span class="ir">bevessero</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div style="font-family:'IBM Plex Mono',monospace; font-size:12px; color:oklch(0.5 0.1 198); margin:16px 0 6px;">esempi</div>
+      <ul style="font-family:'Source Serif 4',serif; font-style:italic; font-size:16px; line-height:1.6; margin:0; padding-left:20px; color:oklch(0.34 0.014 250);">
+        <li>Pensavo che <strong>fosse</strong> più facile.</li>
+        <li>Vorrei che tu <strong>venissi</strong> con noi.</li>
+        <li>Magari <strong>avessi</strong> più tempo!</li>
+        <li>Parla come se <strong>sapesse</strong> tutto.</li>
+      </ul>
+    </div>
+    <div id="congiuntivo-trapassato" class="card" style="border:1px solid oklch(0.88 0.012 235); background:#fff; padding:20px 22px; margin:0 0 18px; scroll-margin-top:90px;">
+      <div style="display:flex; align-items:baseline; justify-content:space-between; gap:4px 16px; flex-wrap:wrap;">
+        <h3 style="font-family:'Source Serif 4',serif; font-weight:600; font-size:20px; margin:0; color:oklch(0.26 0.014 250);">Congiuntivo trapassato</h3>
+        <div style="font-family:'IBM Plex Mono',monospace; font-size:12.5px; color:oklch(0.46 0.15 248);">congiuntivo imperfetto di avere / essere + participio</div>
+      </div>
+      <div style="font-family:'IBM Plex Mono',monospace; font-size:12px; color:oklch(0.5 0.1 198); margin:16px 0 6px;">quando si usa</div>
+      <ul style="font-family:'Source Serif 4',serif; font-size:16px; line-height:1.6; margin:0; padding-left:20px; color:oklch(0.34 0.014 250);">
+        <li>Azione avvenuta <strong>prima</strong> rispetto a una frase principale al passato.</li>
+        <li>Ipotesi irreali nel passato e rimpianti.</li>
+      </ul>
+      <div class="vt-wrap" tabindex="0" role="region" aria-label="Congiuntivo trapassato">
+        <table class="vt" style="font-family:'Source Serif 4',serif; font-size:15.5px; color:oklch(0.34 0.014 250);">
+          <thead><tr><th scope="col"><span class="vh">persona</span></th><th scope="col">parlare (avere)</th><th scope="col">andare (essere)</th><th scope="col">alzarsi (riflessivo)</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">io</th><td>avessi parlato</td><td>fossi andato/a</td><td>mi fossi alzato/a</td></tr>
+            <tr><th scope="row">tu</th><td>avessi parlato</td><td>fossi andato/a</td><td>ti fossi alzato/a</td></tr>
+            <tr><th scope="row">lui / lei</th><td>avesse parlato</td><td>fosse andato/a</td><td>si fosse alzato/a</td></tr>
+            <tr><th scope="row">noi</th><td>avessimo parlato</td><td>fossimo andati/e</td><td>ci fossimo alzati/e</td></tr>
+            <tr><th scope="row">voi</th><td>aveste parlato</td><td>foste andati/e</td><td>vi foste alzati/e</td></tr>
+            <tr><th scope="row">loro</th><td>avessero parlato</td><td>fossero andati/e</td><td>si fossero alzati/e</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div style="font-family:'IBM Plex Mono',monospace; font-size:12px; color:oklch(0.5 0.1 198); margin:16px 0 6px;">esempi</div>
+      <ul style="font-family:'Source Serif 4',serif; font-style:italic; font-size:16px; line-height:1.6; margin:0; padding-left:20px; color:oklch(0.34 0.014 250);">
+        <li>Credevo che <strong>aveste</strong> già <strong>mangiato</strong>.</li>
+        <li>Se l’<strong>avessi saputo</strong>, ti avrei aiutato.</li>
+        <li>Magari <strong>fossimo partiti</strong> prima!</li>
+      </ul>
+    </div>
+      <div style="font-family:'IBM Plex Mono',monospace; font-size:12px; color:oklch(0.5 0.1 198); margin:16px 0 6px;">concordanza dei tempi</div>
+      <div class="vt-wrap" tabindex="0" role="region" aria-label="Concordanza dei tempi">
+        <table class="vt" style="font-family:'Source Serif 4',serif; font-size:15.5px; color:oklch(0.34 0.014 250);">
+          <thead><tr><th scope="col">frase principale</th><th scope="col">prima</th><th scope="col">nello stesso momento</th><th scope="col">dopo</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Penso che Luca…</th><td>sia partito</td><td>parta</td><td>parta / partirà</td></tr>
+            <tr><th scope="row">Pensavo che Luca…</th><td>fosse partito</td><td>partisse</td><td>sarebbe partito</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+    <h2 id="imperativo" style="font-family:'Source Serif 4',serif; font-weight:600; font-size:23px; margin:44px 0 16px; color:oklch(0.26 0.014 250); padding-bottom:8px; border-bottom:1px solid oklch(0.9 0.012 235); scroll-margin-top:90px;">5 · Imperativo</h2>
+    <div id="imperativo-forme" class="card" style="border:1px solid oklch(0.88 0.012 235); background:#fff; padding:20px 22px; margin:0 0 18px; scroll-margin-top:90px;">
+      <div style="display:flex; align-items:baseline; justify-content:space-between; gap:4px 16px; flex-wrap:wrap;">
+        <h3 style="font-family:'Source Serif 4',serif; font-weight:600; font-size:20px; margin:0; color:oklch(0.26 0.014 250);">Imperativo</h3>
+        <div style="font-family:'IBM Plex Mono',monospace; font-size:12.5px; color:oklch(0.46 0.15 248);">parla! · prendi! · dormi!</div>
+      </div>
+      <div style="font-family:'IBM Plex Mono',monospace; font-size:12px; color:oklch(0.5 0.1 198); margin:16px 0 6px;">quando si usa</div>
+      <ul style="font-family:'Source Serif 4',serif; font-size:16px; line-height:1.6; margin:0; padding-left:20px; color:oklch(0.34 0.014 250);">
+        <li>Ordini, istruzioni e divieti.</li>
+        <li>Consigli, inviti ed esortazioni.</li>
+        <li>Con <strong>Lei</strong> (formale) si usano le forme del congiuntivo presente.</li>
+      </ul>
+      <div style="font-family:'IBM Plex Mono',monospace; font-size:12px; color:oklch(0.5 0.1 198); margin:16px 0 6px;">verbi regolari</div>
+      <div class="vt-wrap" tabindex="0" role="region" aria-label="Imperativo, verbi regolari">
+        <table class="vt" style="font-family:'Source Serif 4',serif; font-size:15.5px; color:oklch(0.34 0.014 250);">
+          <thead><tr><th scope="col"><span class="vh">persona</span></th><th scope="col">parlare</th><th scope="col">prendere</th><th scope="col">dormire</th><th scope="col">finire (-isc-)</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">tu</th><td>parla</td><td>prendi</td><td>dormi</td><td>finisci</td></tr>
+            <tr><th scope="row">Lei</th><td>parli</td><td>prenda</td><td>dorma</td><td>finisca</td></tr>
+            <tr><th scope="row">noi</th><td>parliamo</td><td>prendiamo</td><td>dormiamo</td><td>finiamo</td></tr>
+            <tr><th scope="row">voi</th><td>parlate</td><td>prendete</td><td>dormite</td><td>finite</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div style="font-family:'IBM Plex Mono',monospace; font-size:12px; color:oklch(0.5 0.1 198); margin:16px 0 6px;">verbi irregolari · anche dare (da’ / dai) e stare (sta’ / stai)</div>
+      <div class="vt-wrap" tabindex="0" role="region" aria-label="Imperativo, verbi irregolari">
+        <table class="vt" style="font-family:'Source Serif 4',serif; font-size:15.5px; color:oklch(0.34 0.014 250);">
+          <thead><tr><th scope="col"><span class="vh">persona</span></th><th scope="col">essere</th><th scope="col">avere</th><th scope="col">andare</th><th scope="col">fare</th><th scope="col">dire</th><th scope="col">venire</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">tu</th><td><span class="ir">sii</span></td><td><span class="ir">abbi</span></td><td><span class="ir">va’ / vai</span></td><td><span class="ir">fa’ / fai</span></td><td><span class="ir">di’</span></td><td><span class="ir">vieni</span></td></tr>
+            <tr><th scope="row">Lei</th><td><span class="ir">sia</span></td><td><span class="ir">abbia</span></td><td><span class="ir">vada</span></td><td><span class="ir">faccia</span></td><td><span class="ir">dica</span></td><td><span class="ir">venga</span></td></tr>
+            <tr><th scope="row">noi</th><td><span class="ir">siamo</span></td><td><span class="ir">abbiamo</span></td><td>andiamo</td><td><span class="ir">facciamo</span></td><td><span class="ir">diciamo</span></td><td>veniamo</td></tr>
+            <tr><th scope="row">voi</th><td><span class="ir">siate</span></td><td><span class="ir">abbiate</span></td><td>andate</td><td>fate</td><td>dite</td><td>venite</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p style="font-family:'Source Serif 4',serif; font-size:15px; line-height:1.6; margin:12px 0 0; color:oklch(0.4 0.014 250);">Negativo con <em>tu</em>: <strong>non + infinito</strong> (<em>non correre!</em>). I pronomi si uniscono a <em>tu, noi, voi</em> (<em>prendilo, dammi, fammi</em>), ma precedono <em>Lei</em> (<em>mi dica</em>).</p>
+      <div style="font-family:'IBM Plex Mono',monospace; font-size:12px; color:oklch(0.5 0.1 198); margin:16px 0 6px;">esempi</div>
+      <ul style="font-family:'Source Serif 4',serif; font-style:italic; font-size:16px; line-height:1.6; margin:0; padding-left:20px; color:oklch(0.34 0.014 250);">
+        <li><strong>Dimmi</strong> la verità!</li>
+        <li><strong>Non parlare</strong> così forte!</li>
+        <li><strong>Venga</strong>, signora, <strong>si accomodi</strong>.</li>
+        <li><strong>Andiamo</strong> a prendere un gelato!</li>
+      </ul>
+    </div>
+
+    <h2 id="indefiniti" style="font-family:'Source Serif 4',serif; font-weight:600; font-size:23px; margin:44px 0 16px; color:oklch(0.26 0.014 250); padding-bottom:8px; border-bottom:1px solid oklch(0.9 0.012 235); scroll-margin-top:90px;">6 · Infinito, gerundio, participio</h2>
+      <div class="vt-wrap" tabindex="0" role="region" aria-label="Modi indefiniti">
+        <table class="vt" style="font-family:'Source Serif 4',serif; font-size:15.5px; color:oklch(0.34 0.014 250);">
+          <thead><tr><th scope="col">forma</th><th scope="col">parlare</th><th scope="col">credere</th><th scope="col">dormire</th><th scope="col">altri verbi</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">infinito passato</th><td>aver parlato</td><td>aver creduto</td><td>aver dormito</td><td>essere andato/a</td></tr>
+            <tr><th scope="row">gerundio</th><td>parlando</td><td>credendo</td><td>dormendo</td><td><span class="ir">facendo, dicendo, bevendo</span></td></tr>
+            <tr><th scope="row">gerundio passato</th><td>avendo parlato</td><td>avendo creduto</td><td>avendo dormito</td><td>essendo andato/a</td></tr>
+            <tr><th scope="row">participio passato</th><td>parlato</td><td>creduto</td><td>dormito</td><td><span class="ir">fatto, detto, bevuto</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    <div style="height:18px;"></div>
+    <div style="border:1px solid oklch(0.86 0.03 245); border-left:3px solid oklch(0.46 0.15 248); background:oklch(0.975 0.018 245); padding:20px 24px; margin:0 0 18px;">
+      <div style="font-family:'Source Serif 4',serif; font-weight:600; font-size:18px; margin-bottom:8px; color:oklch(0.28 0.02 250);">Quando si usano</div>
+      <div class="frow" style="display:grid; grid-template-columns:210px 1fr; gap:16px; align-items:baseline; padding:10px 0; border-top:1px solid oklch(0.9 0.012 235);"><span style="font-family:'IBM Plex Mono',monospace; font-size:12.5px; color:oklch(0.46 0.15 248);">infinito</span><span style="font-family:'Source Serif 4',serif; font-size:15.5px; line-height:1.55; color:oklch(0.4 0.014 250);">Dopo i modali e dopo una preposizione: <em>devo studiare, prima di uscire</em>. Come nome: <em>viaggiare costa</em>.</span></div>
+      <div class="frow" style="display:grid; grid-template-columns:210px 1fr; gap:16px; align-items:baseline; padding:10px 0; border-top:1px solid oklch(0.9 0.012 235);"><span style="font-family:'IBM Plex Mono',monospace; font-size:12.5px; color:oklch(0.46 0.15 248);">infinito passato</span><span style="font-family:'Source Serif 4',serif; font-size:15.5px; line-height:1.55; color:oklch(0.4 0.014 250);">Per un’azione precedente: <em>dopo aver cenato, siamo usciti</em>.</span></div>
+      <div class="frow" style="display:grid; grid-template-columns:210px 1fr; gap:16px; align-items:baseline; padding:10px 0; border-top:1px solid oklch(0.9 0.012 235);"><span style="font-family:'IBM Plex Mono',monospace; font-size:12.5px; color:oklch(0.46 0.15 248);">gerundio</span><span style="font-family:'Source Serif 4',serif; font-size:15.5px; line-height:1.55; color:oklch(0.4 0.014 250);">Modo, causa o contemporaneità, con lo stesso soggetto: <em>sbagliando si impara</em>.</span></div>
+      <div class="frow" style="display:grid; grid-template-columns:210px 1fr; gap:16px; align-items:baseline; padding:10px 0; border-top:1px solid oklch(0.9 0.012 235);"><span style="font-family:'IBM Plex Mono',monospace; font-size:12.5px; color:oklch(0.46 0.15 248);">stare + gerundio</span><span style="font-family:'Source Serif 4',serif; font-size:15.5px; line-height:1.55; color:oklch(0.4 0.014 250);">Azione in corso: <em>sto leggendo, stavamo cenando</em>.</span></div>
+      <div class="frow" style="display:grid; grid-template-columns:210px 1fr; gap:16px; align-items:baseline; padding:10px 0; border-top:1px solid oklch(0.9 0.012 235);"><span style="font-family:'IBM Plex Mono',monospace; font-size:12.5px; color:oklch(0.46 0.15 248);">stare per + infinito</span><span style="font-family:'Source Serif 4',serif; font-size:15.5px; line-height:1.55; color:oklch(0.4 0.014 250);">Azione imminente: <em>il treno sta per partire</em>.</span></div>
+      <div class="frow" style="display:grid; grid-template-columns:210px 1fr; gap:16px; align-items:baseline; padding:10px 0; border-top:1px solid oklch(0.9 0.012 235);"><span style="font-family:'IBM Plex Mono',monospace; font-size:12.5px; color:oklch(0.46 0.15 248);">participio passato</span><span style="font-family:'Source Serif 4',serif; font-size:15.5px; line-height:1.55; color:oklch(0.4 0.014 250);">Nei tempi composti e come aggettivo: <em>una porta chiusa</em>. Anche da solo: <em>finita la lezione, andai a casa</em>.</span></div>
+    </div>
+
+    <h2 id="periodo-ipotetico" style="font-family:'Source Serif 4',serif; font-weight:600; font-size:23px; margin:44px 0 16px; color:oklch(0.26 0.014 250); padding-bottom:8px; border-bottom:1px solid oklch(0.9 0.012 235); scroll-margin-top:90px;">7 · Il periodo ipotetico</h2>
+    <p style="font-family:'Source Serif 4',serif; font-size:17px; line-height:1.75; margin:0 0 14px; color:oklch(0.34 0.014 250);">Unisce una condizione introdotta da <strong>se</strong> e la sua conseguenza.</p>
+      <div class="vt-wrap" tabindex="0" role="region" aria-label="Periodo ipotetico">
+        <table class="vt wrap" style="font-family:'Source Serif 4',serif; font-size:15.5px; color:oklch(0.34 0.014 250);">
+          <thead><tr><th scope="col">tipo</th><th scope="col">se + …</th><th scope="col">conseguenza</th><th scope="col">esempio</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">realtà</th><td>indicativo presente o futuro</td><td>presente, futuro o imperativo</td><td><em>Se piove, resto a casa.</em></td></tr>
+            <tr><th scope="row">possibilità</th><td>congiuntivo imperfetto</td><td>condizionale presente</td><td><em>Se avessi tempo, verrei.</em></td></tr>
+            <tr><th scope="row">irrealtà</th><td>congiuntivo trapassato</td><td>condizionale passato</td><td><em>Se avessi studiato, avrei superato l’esame.</em></td></tr>
+            <tr><th scope="row">misto</th><td>congiuntivo trapassato</td><td>condizionale presente</td><td><em>Se avessi dormito, ora non sarei stanco.</em></td></tr>
+          </tbody>
+        </table>
+      </div>
+    <p style="font-family:'Source Serif 4',serif; font-size:15px; line-height:1.6; margin:12px 0 0; color:oklch(0.4 0.014 250);">Nella lingua standard il condizionale non segue il <em>se</em> ipotetico: <em>se avessi</em>, non «se avrei».</p>
+  </div>
+  </div>
+
+  <div style="display:flex; align-items:center; justify-content:space-between; padding:24px 56px; background:#fff; border-top:1px solid oklch(0.9 0.012 235); font-family:'IBM Plex Mono',monospace; font-size:12px; color:oklch(0.45 0.014 250);">
+    <a href="mailto:&#106;&#97;&#112;&#111;&#103;&#109;&#64;&#99;&#105;&#101;&#110;&#99;&#105;&#97;&#115;&#46;&#117;&#110;&#97;&#109;&#46;&#109;&#120;" style="display:inline-flex; align-items:center; gap:6px; color:oklch(0.46 0.15 248); text-decoration:none;"><svg width="14" height="11" viewBox="0 0 14 11" fill="none" style="flex-shrink:0;"><rect x="0.75" y="0.75" width="12.5" height="9.5" rx="1.3" stroke="currentColor" stroke-width="1"/><path d="M1.2 1.5L7 6L12.8 1.5" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/></svg>Email contact</a>
+    <span style="display:flex; gap:18px;"><a href="https://x.com/Japogm" style="color:oklch(0.46 0.15 248); text-decoration:none;">x/Japogm</a><a href="https://www.instagram.com/Japogm" style="color:oklch(0.46 0.15 248); text-decoration:none;">ig/Japogm</a></span>
+  </div>
+
+</div>
+</x-dc>
+</body>
+</html>
