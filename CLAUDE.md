@@ -14,7 +14,7 @@ Sitio estático publicado con GitHub Pages en https://donjapo44.github.io. No ha
 ```
 index.html              Portada (video de YouTube)
 research.html           Research / Academia  → research/*.html
-scientific-notes.html   Scientific Notes     → Notes/*.html, Notes/Landau Mechanics/*.html
+scientific-notes.html   Notes: Scientific Notes + Languages → Notes/*.html, Notes/Landau Mechanics/*.html
 scenes-in-motion.html   Cine (índice)        → scenes-in-motion/*.html
 support.js              Motor de render. NO borrar ni mover de la raíz.
 theme.css, theme.js     Modo oscuro compartido (oscuro por defecto). NO borrar ni mover de la raíz.
@@ -67,8 +67,10 @@ Japo escribe el texto y Claude corrige ortografía y gramática sin cambiar su v
 - Cuando Japo pida textos en español (dedicatorias, etc.), respeta su orden de palabras exacto (p. ej. "hermoso ser humano", no "ser humano hermoso").
 - Mientras no haya texto, se puede usar lorem ipsum como marcador.
 
-## Scientific Notes
+## Notes
 
+- La página `scientific-notes.html` se titula **Notes** y tiene dos partes: **Scientific Notes** (física y matemáticas) y **Languages** (idiomas). Cada nota nueva va en la parte que le corresponde.
+- El enlace de regreso de cada nota dice `← Notes`.
 - Notas en `Notes/` con MathJax 3 (`tex-svg`, desde jsdelivr). Cada nota nueva se enlaza desde `scientific-notes.html`.
 - Landau: las páginas son `Notes/Landau Mechanics/chapter-1.html` y `chapter-2.html`.
 - Las gráficas SVG inline de `probability-distributions.html` se generan con `Notes/scripts/probability_distributions_plots.py` (marcadores `<!-- plot:NAME -->`). Regenera con el script en vez de editar el SVG a mano.
