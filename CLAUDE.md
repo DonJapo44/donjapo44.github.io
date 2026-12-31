@@ -8,6 +8,7 @@ Sitio estático publicado con GitHub Pages en https://donjapo44.github.io. No ha
 - Nombres de rama por sección: `cinema/<slug>`, `notes/<slug>`, `research/<slug>`, `site/<slug>` para cambios generales.
 - Japo escribe "merch" para referirse a merge.
 - Cambia solo lo que se pidió. No reformatees ni reindentes páginas enteras: los diffs deben ser fáciles de revisar en GitHub.
+- Un merge no significa que el cambio ya esté en línea: antes de decirlo, comprueba que la ejecución `pages build and deployment` del último commit de `main` terminó en `success`.
 
 ## Estructura
 
