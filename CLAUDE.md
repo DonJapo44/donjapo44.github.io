@@ -35,14 +35,16 @@ images/                 UNA sola carpeta con TODAS las imágenes del sitio.
 
 ### Índice `scenes-in-motion.html`
 
-- Dos listas: **Film** y **Series** (los documentales van en Film). La entrada más nueva va arriba de su lista.
+- El índice muestra solo las reseñas del año en curso (2027), según la fecha de publicación de la reseña, no el año de la película. Los años anteriores están en `scenes-in-motion/<año>.html` y se enlazan desde **Former years**, el más reciente arriba.
+- Dos listas: **Film** y **Series** (los documentales van en Film). La entrada más nueva va arriba de su lista. Si el año aún no tiene reseñas, va la línea "No reviews yet this year."; con la primera reseña, quítala y copia el bloque de la lista (Film o Series) de `scenes-in-motion/2026.html`, ajustando las rutas.
+- Al cambiar de año: mueve las listas a `scenes-in-motion/<año>.html` (copia `2026.html`), agrega el año a Former years y cambia el enlace de regreso de esas reseñas a `← Scenes in Motion <año>`, que apunta a `<año>.html`.
 - Cada entrada es un `<a href="scenes-in-motion/<slug>.html">` con: 🍿, miniatura de `images/`, título en itálica, año y →. Copia la entrada de arriba y ajusta `src`, `alt`, `object-position` (encuadre de la miniatura), título y año.
 
 ### Página de reseña `scenes-in-motion/<slug>.html`
 
 Slug en minúsculas con guiones (`you-can-see-everything.html`). Copia `you-can-see-everything.html` (o una serie, p. ej. `pluribus.html`) y conserva este orden:
 
-1. Barra superior con "cinema" resaltado y enlace `← Scenes in Motion`.
+1. Barra superior con "cinema" resaltado y enlace `← Scenes in Motion` a `../scenes-in-motion.html` (en las reseñas de años anteriores, `← Scenes in Motion <año>` a `<año>.html`).
 2. Línea neón en mayúsculas: `Film · Directed by <Director> · <Año>` (`Documentary · …` o `Series · Season N · <Año>` / `Series · <Show> · S2 E2 · <Año>` según el caso).
 3. `<h1>` con el título y la animación `flick`.
 4. Fecha de publicación en inglés (`November 30, 2026`) y la etiqueta `⚠ Spoilers`.
